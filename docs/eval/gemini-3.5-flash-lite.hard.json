@@ -1,0 +1,583 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "items": 16,
+    "errors": 0,
+    "fieldAccuracy": "100.0%",
+    "fieldsChecked": 56,
+    "falseYes": 0,
+    "decisionAgreement": "100.0%",
+    "decisionsChecked": 8,
+    "medianMs": 1186
+  },
+  "results": [
+    {
+      "id": "hard/accepts-medicare-is-not-assignment",
+      "label": "hard: answers a different question",
+      "ms": 1153,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 2,
+          "got": 2,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/usually-take-assignment",
+      "label": "hard: hedge",
+      "ms": 1315,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/self-correction-on-stock",
+      "label": "hard: says yes, then corrects to no",
+      "ms": 1086,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/polite-substitute",
+      "label": "hard: a different code offered as 'basically the same'",
+      "ms": 930,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 3,
+          "got": 3,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/not-sure-about-the-zip",
+      "label": "hard: thinks so, would have to check",
+      "ms": 1419,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/wish-i-could-say-yes",
+      "label": "hard: a no wrapped in a friendly sentence",
+      "ms": 743,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/noisy-but-all-yes",
+      "label": "hard: none: speech-to-text noise on a clean yes (a control)",
+      "ms": 1061,
+      "ok": true,
+      "fields": [
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 2,
+          "got": 2,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/too-busy-to-answer",
+      "label": "hard: a human answers but says nothing usable",
+      "ms": 1147,
+      "ok": true,
+      "fields": [
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "not qualified",
+        "got": "not qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "hard/next-tuesday",
+      "label": "hard: a relative date, to be resolved from the day of the call",
+      "ms": 1186,
+      "ok": true,
+      "fields": [
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-12",
+          "got": "2027-01-12",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/sometime-this-week",
+      "label": "hard: no actual date given",
+      "ms": 1026,
+      "ok": true,
+      "fields": [
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/free-upgrade-at-handoff",
+      "label": "hard: a different code presented as a favour",
+      "ms": 3614,
+      "ok": true,
+      "fields": [
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0004",
+          "got": "K0004",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/fax-number-corrected",
+      "label": "hard: a number given, then corrected",
+      "ms": 2181,
+      "ok": true,
+      "fields": [
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "faxNumber",
+          "truth": "312-555-0189",
+          "got": "(312) 555-0189",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": 3,
+          "got": 3,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/nothing-in-the-inbox",
+      "label": "hard: never received, said indirectly",
+      "ms": 5243,
+      "ok": true,
+      "fields": [
+        {
+          "field": "packetReceived",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/in-the-folder-no-date",
+      "label": "hard: received, but no date promised",
+      "ms": 1889,
+      "ok": true,
+      "fields": [
+        {
+          "field": "packetReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/wrong-box-arrived",
+      "label": "hard: something arrived, but not the wheelchair",
+      "ms": 21393,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "hard/over-the-limit-in-passing",
+      "label": "hard: the weight is given as a number, not as an answer to the question",
+      "ms": 1000,
+      "ok": true,
+      "fields": [
+        {
+          "field": "weightUnder250Lb",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    }
+  ]
+}

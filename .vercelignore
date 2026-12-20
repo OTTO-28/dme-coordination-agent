@@ -1,0 +1,10 @@
+# Never upload secrets, local data, or files the build does not need.
+.env
+.env.*
+!.env.example
+.data
+.github
+node_modules
+.next
+*.docx
+tsconfig.tsbuildinfo

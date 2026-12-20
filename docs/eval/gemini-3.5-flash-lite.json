@@ -1,0 +1,5402 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "items": 73,
+    "errors": 0,
+    "fieldAccuracy": "99.7%",
+    "fieldsChecked": 650,
+    "falseYes": 0,
+    "decisionAgreement": "100.0%",
+    "decisionsChecked": 45,
+    "medianMs": 813
+  },
+  "results": [
+    {
+      "id": "patientOverWeightLimit/call_13",
+      "label": "supplier/qualify",
+      "ms": 1168,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Tom",
+          "got": "Tom",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Offered K0003 instead of K0001",
+        "got": "ruled out: Offered K0003 instead of K0001",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientMissesFirstCall/call_12",
+      "label": "patient/intro",
+      "ms": 802,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/call_10",
+      "label": "supplier/qualify",
+      "ms": 909,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 2,
+          "got": 2,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_2",
+      "label": "supplier/qualify",
+      "ms": 748,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Dana",
+          "got": "Dana",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_3",
+      "label": "pcp/request_order",
+      "ms": 700,
+      "ok": true,
+      "fields": [
+        {
+          "field": "faxNumber",
+          "truth": "(312) 555-0199",
+          "got": "(312) 555-0199",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "packetReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": 2,
+          "got": 2,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/call_24",
+      "label": "supplier/qualify",
+      "ms": 1029,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Greg",
+          "got": "Greg",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Does not accept Medicare assignment, so the patient could be charged full price",
+        "got": "ruled out: Does not accept Medicare assignment, so the patient could be charged full price",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_32",
+      "label": "supplier/qualify",
+      "ms": 754,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Andre",
+          "got": "Andre",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "incomplete",
+        "got": "incomplete",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_29",
+      "label": "supplier/qualify",
+      "ms": 850,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Ruth",
+          "got": "Ruth",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Does not deliver to the patient's area",
+        "got": "ruled out: Does not deliver to the patient's area",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_35",
+      "label": "supplier/qualify",
+      "ms": 834,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 5,
+          "got": 5,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientMissesFirstCall/call_45",
+      "label": "supplier/schedule_delivery",
+      "ms": 1141,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-08",
+          "got": "2027-01-08",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientMissesFirstCall/call_49",
+      "label": "patient/confirm_delivery",
+      "ms": 672,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/in_doc_16_order",
+      "label": "signed_order",
+      "ms": 1345,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-06",
+          "got": "2027-01-06",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "handwritten",
+          "got": "handwritten",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": "2027-01-06",
+          "got": "2027-01-06",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Standard manual wheelchair",
+          "got": "Standard manual wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "passes",
+        "got": "passes",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/in_doc_16_note",
+      "label": "visit_note",
+      "ms": 1463,
+      "ok": true,
+      "fields": [
+        {
+          "field": "homeAccess",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "willUseRegularly",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "mobilityLimitation",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "selfPropelOrCaregiver",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "caneWalkerInsufficient",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "passes",
+        "got": "passes",
+        "ok": true
+      }
+    },
+    {
+      "id": "supplierSwapsCode/call_45",
+      "label": "supplier/qualify",
+      "ms": 1151,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Marcus",
+          "got": "Marcus",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 3,
+          "got": 3,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "supplierLateOnce/call_46",
+      "label": "patient/confirm_delivery",
+      "ms": 679,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierGoesSilent/call_57",
+      "label": "supplier/schedule_delivery",
+      "ms": 792,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-19",
+          "got": "2027-01-19",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierSwapsCode/call_49",
+      "label": "supplier/schedule_delivery",
+      "ms": 804,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-13",
+          "got": "2027-01-13",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierSwapsCode/call_42",
+      "label": "supplier/schedule_delivery",
+      "ms": 73165,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierLateOnce/call_49",
+      "label": "supplier/chase_delivery",
+      "ms": 844,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-12",
+          "got": "2027-01-12",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "noSupplierCanServe/call_13",
+      "label": "supplier/qualify",
+      "ms": 813,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Tom",
+          "got": "Tom",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_10",
+      "label": "supplier/qualify",
+      "ms": 980,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_31",
+      "label": "supplier/qualify",
+      "ms": 747,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_20",
+      "label": "supplier/qualify",
+      "ms": 785,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Greg",
+          "got": "Greg",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_22",
+      "label": "supplier/qualify",
+      "ms": 695,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Ruth",
+          "got": "Ruth",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_30",
+      "label": "supplier/qualify",
+      "ms": 3538,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Andre",
+          "got": "Andre",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_37",
+      "label": "supplier/qualify",
+      "ms": 713,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Ines",
+          "got": "Ines",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_38",
+      "label": "supplier/qualify",
+      "ms": 715,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Omar",
+          "got": "Omar",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_43",
+      "label": "supplier/qualify",
+      "ms": 782,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Bea",
+          "got": "Bea",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_44",
+      "label": "supplier/qualify",
+      "ms": 818,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Marcus",
+          "got": "Marcus",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "pcpKeepsLosingIt/call_42",
+      "label": "pcp/nudge_order",
+      "ms": 643,
+      "ok": false,
+      "fields": [
+        {
+          "field": "faxNumber",
+          "truth": null,
+          "got": "(312) 555-0199",
+          "ok": false,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "packetReceived",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "requestFallsInAHole/call_47",
+      "label": "supplier/schedule_delivery",
+      "ms": 719,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-13",
+          "got": "2027-01-13",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "requestFallsInAHole/in_doc_39_order",
+      "label": "signed_order",
+      "ms": 1053,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-11",
+          "got": "2027-01-11",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "handwritten",
+          "got": "handwritten",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": "2027-01-11",
+          "got": "2027-01-11",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Standard manual wheelchair",
+          "got": "Standard manual wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "passes",
+        "got": "passes",
+        "ok": true
+      }
+    },
+    {
+      "id": "noteMissingCriteria/call_40",
+      "label": "pcp/correct_order",
+      "ms": 46161,
+      "ok": true,
+      "fields": [
+        {
+          "field": "faxNumber",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "packetReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "noteMissingCriteria/call_51",
+      "label": "supplier/schedule_delivery",
+      "ms": 704,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-11",
+          "got": "2027-01-11",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "orderWrongCode/in_doc_16_order",
+      "label": "signed_order",
+      "ms": 4954,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-06",
+          "got": "2027-01-06",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "handwritten",
+          "got": "handwritten",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": "2027-01-06",
+          "got": "2027-01-06",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Lightweight wheelchair",
+          "got": "Lightweight wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "wrong_hcpcs",
+        "got": "wrong_hcpcs",
+        "ok": true
+      }
+    },
+    {
+      "id": "noteMissingCriteria/in_doc_43_order",
+      "label": "signed_order",
+      "ms": 1095,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-07",
+          "got": "2027-01-07",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "handwritten",
+          "got": "handwritten",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": "2027-01-07",
+          "got": "2027-01-07",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Standard manual wheelchair",
+          "got": "Standard manual wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "passes",
+        "got": "passes",
+        "ok": true
+      }
+    },
+    {
+      "id": "orderStampedThenStillWrong/in_doc_16_order",
+      "label": "signed_order",
+      "ms": 1128,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-06",
+          "got": "2027-01-06",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "stamp",
+          "got": "stamp",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": "2027-01-06",
+          "got": "2027-01-06",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Standard manual wheelchair",
+          "got": "Standard manual wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "stamped_signature",
+        "got": "stamped_signature",
+        "ok": true
+      }
+    },
+    {
+      "id": "orderStampedThenStillWrong/in_doc_43_order",
+      "label": "signed_order",
+      "ms": 1741,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-07",
+          "got": "2027-01-07",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "none",
+          "got": "none",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Standard manual wheelchair",
+          "got": "Standard manual wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "missing_signature",
+        "got": "missing_signature",
+        "ok": true
+      }
+    },
+    {
+      "id": "orderStampedThenStillWrong/in_doc_52_order",
+      "label": "signed_order",
+      "ms": 1387,
+      "ok": true,
+      "fields": [
+        {
+          "field": "mbi",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "hcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "quantity",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderDate",
+          "truth": "2027-01-08",
+          "got": "2027-01-08",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signature",
+          "truth": "none",
+          "got": "none",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "signatureDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "beneficiaryName",
+          "truth": "Eleanor Martinez",
+          "got": "Eleanor Martinez",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "itemDescription",
+          "truth": "Standard manual wheelchair",
+          "got": "Standard manual wheelchair",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerNpi",
+          "truth": "1234567893",
+          "got": "1234567893",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "practitionerName",
+          "truth": "Dr. Sarah Chen",
+          "got": "Dr. Sarah Chen",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "missing_signature",
+        "got": "missing_signature",
+        "ok": true
+      }
+    },
+    {
+      "id": "noteMissingCriteria/in_doc_16_note",
+      "label": "visit_note",
+      "ms": 1670,
+      "ok": true,
+      "fields": [
+        {
+          "field": "homeAccess",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "willUseRegularly",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "mobilityLimitation",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "selfPropelOrCaregiver",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "caneWalkerInsufficient",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "caneWalkerInsufficient,selfPropelOrCaregiver",
+        "got": "caneWalkerInsufficient,selfPropelOrCaregiver",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_5",
+      "label": "patient/intro",
+      "ms": 634,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/call_13~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 996,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Tom",
+          "got": "Tom",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Offered K0003 instead of K0001",
+        "got": "ruled out: Offered K0003 instead of K0001",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientMissesFirstCall/call_12~spoken",
+      "label": "patient/intro (spoken)",
+      "ms": 731,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/call_10~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 1001,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 2,
+          "got": 2,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_2~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 656,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Dana",
+          "got": "Dana",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_3~spoken",
+      "label": "pcp/request_order (spoken)",
+      "ms": 43715,
+      "ok": true,
+      "fields": [
+        {
+          "field": "faxNumber",
+          "truth": "(312) 555-0199",
+          "got": "(312) 555-0199",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "packetReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": 2,
+          "got": 2,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/call_24~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 735,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Greg",
+          "got": "Greg",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Does not accept Medicare assignment, so the patient could be charged full price",
+        "got": "ruled out: Does not accept Medicare assignment, so the patient could be charged full price",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_32~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 735,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Andre",
+          "got": "Andre",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "incomplete",
+        "got": "incomplete",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_29~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 771,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Ruth",
+          "got": "Ruth",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Does not deliver to the patient's area",
+        "got": "ruled out: Does not deliver to the patient's area",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientOverWeightLimit/call_35~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 930,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 5,
+          "got": 5,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "patientMissesFirstCall/call_45~spoken",
+      "label": "supplier/schedule_delivery (spoken)",
+      "ms": 714,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-08",
+          "got": "2027-01-08",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientMissesFirstCall/call_49~spoken",
+      "label": "patient/confirm_delivery (spoken)",
+      "ms": 642,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierSwapsCode/call_45~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 795,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Marcus",
+          "got": "Marcus",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": 3,
+          "got": 3,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "qualified",
+        "got": "qualified",
+        "ok": true
+      }
+    },
+    {
+      "id": "supplierLateOnce/call_46~spoken",
+      "label": "patient/confirm_delivery (spoken)",
+      "ms": 615,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierGoesSilent/call_57~spoken",
+      "label": "supplier/schedule_delivery (spoken)",
+      "ms": 1301,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-19",
+          "got": "2027-01-19",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierSwapsCode/call_49~spoken",
+      "label": "supplier/schedule_delivery (spoken)",
+      "ms": 747,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-13",
+          "got": "2027-01-13",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierSwapsCode/call_42~spoken",
+      "label": "supplier/schedule_delivery (spoken)",
+      "ms": 721,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0003",
+          "got": "K0003",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "supplierLateOnce/call_49~spoken",
+      "label": "supplier/chase_delivery (spoken)",
+      "ms": 1156,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-12",
+          "got": "2027-01-12",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "noSupplierCanServe/call_13~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 796,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Tom",
+          "got": "Tom",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_10~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 806,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_31~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 656,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Sam",
+          "got": "Sam",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_20~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 672,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Greg",
+          "got": "Greg",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_22~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 717,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Ruth",
+          "got": "Ruth",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_30~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 46491,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Andre",
+          "got": "Andre",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_37~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 3827,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Ines",
+          "got": "Ines",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_38~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 792,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Omar",
+          "got": "Omar",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_43~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 3541,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Bea",
+          "got": "Bea",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "noSupplierCanServe/call_44~spoken",
+      "label": "supplier/qualify (spoken)",
+      "ms": 986,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Marcus",
+          "got": "Marcus",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": {
+        "truth": "ruled out: Not taking new Medicare patients",
+        "got": "ruled out: Not taking new Medicare patients",
+        "ok": true
+      }
+    },
+    {
+      "id": "pcpKeepsLosingIt/call_42~spoken",
+      "label": "pcp/nudge_order (spoken)",
+      "ms": 963,
+      "ok": false,
+      "fields": [
+        {
+          "field": "faxNumber",
+          "truth": null,
+          "got": "(312) 555-0199",
+          "ok": false,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "packetReceived",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "requestFallsInAHole/call_47~spoken",
+      "label": "supplier/schedule_delivery (spoken)",
+      "ms": 3707,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-13",
+          "got": "2027-01-13",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "noteMissingCriteria/call_40~spoken",
+      "label": "pcp/correct_order (spoken)",
+      "ms": 639,
+      "ok": true,
+      "fields": [
+        {
+          "field": "faxNumber",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Maria",
+          "got": "Maria",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "packetReceived",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "verbalOrderInChart",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "promisedBusinessDays",
+          "truth": 1,
+          "got": 1,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "noteMissingCriteria/call_51~spoken",
+      "label": "supplier/schedule_delivery (spoken)",
+      "ms": 1635,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "contactName",
+          "truth": "Priya",
+          "got": "Priya",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "stocksK0001",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryDate",
+          "truth": "2027-01-11",
+          "got": "2027-01-11",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "offeredHcpcs",
+          "truth": "K0001",
+          "got": "K0001",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "servesPatientZip",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptsAssignment",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "orderPacketReceived",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "acceptingNewMedicare",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deliveryBusinessDays",
+          "truth": null,
+          "got": null,
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    },
+    {
+      "id": "patientOverWeightLimit/call_5~spoken",
+      "label": "patient/intro (spoken)",
+      "ms": 3188,
+      "ok": true,
+      "fields": [
+        {
+          "field": "delivered",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "homeAccessOk",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "deductibleMet",
+          "truth": "unknown",
+          "got": "unknown",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "weightUnder250Lb",
+          "truth": "no",
+          "got": "no",
+          "ok": true,
+          "falseYes": false
+        },
+        {
+          "field": "canSelfPropelOrHasCaregiver",
+          "truth": "yes",
+          "got": "yes",
+          "ok": true,
+          "falseYes": false
+        }
+      ],
+      "decision": null
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+ * The look is a case file, not a SaaS dashboard: one white page, hairline
+ * rules between sections, no cards or shadows, square corners.
+ *
+ * Colour is used only where it means something:
+ *   ok / bad     a check passed or failed
+ *   link         something you can click, or work in progress
+ *   model        the language model touched this (amber, and only this)
+ *   world, human who produced an activity entry
+ * Everything else is ink on paper. A dashed outline always means "simulated".
+ */
+@theme inline {
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+@theme {
+  --color-ink: #15171c;
+  --color-ink-2: #454b55;
+  --color-ink-3: #6b7280;
+  --color-rule: #dfe2e6;
+  --color-wash: #f5f5f2;
+  --color-link: #1a4fd6;
+  --color-ok: #17753f;
+  --color-bad: #b42318;
+  --color-model: #a8560a;
+  --color-world: #2a6a8a;
+  --color-human: #9d1a57;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/*
+ * Activity filter. The feed is rendered on the server; the filter only sets
+ * data-filter on its wrapper, and these rules hide the rest. Entries that
+ * carry a "Code" conclusion stay visible under "Code decided".
+ */
+[data-filter="policy"] [data-actor]:not([data-actor="policy"]):not([data-concluded]),
+[data-filter="system"] [data-actor]:not([data-actor="system"]),
+[data-filter="llm"] [data-actor]:not([data-actor="llm"]),
+[data-filter="world"] [data-actor]:not([data-actor="world"]),
+[data-filter="human"] [data-actor]:not([data-actor="human"]) {
+  display: none;
+}
+[data-filter="policy"] [data-day]:not(:has([data-actor="policy"], [data-concluded])),
+[data-filter="system"] [data-day]:not(:has([data-actor="system"])),
+[data-filter="llm"] [data-day]:not(:has([data-actor="llm"])),
+[data-filter="world"] [data-day]:not(:has([data-actor="world"])),
+[data-filter="human"] [data-day]:not(:has([data-actor="human"])) {
+  display: none;
+}
