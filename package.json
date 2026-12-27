@@ -13,6 +13,7 @@
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "demo:play": "tsx --env-file-if-exists=.env.local scripts/play.ts",
     "eval": "tsx --env-file-if-exists=.env.local scripts/eval.ts",
+    "walkthrough:record": "tsx scripts/record-runs.ts",
     "vapi:setup": "tsx --env-file-if-exists=.env.local scripts/vapi-setup.ts"
   },
   "dependencies": {

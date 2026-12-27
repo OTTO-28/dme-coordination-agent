@@ -30,7 +30,7 @@ To use a real Postgres (Neon, or `docker run -e POSTGRES_PASSWORD=dme -p 5432:54
 
 ## Drive the demo
 
-The page has two tabs. **The case** is the running system. **How it works** explains the loop, where the model sits, what happens in each failure mode, and the design decisions.
+The app has three tabs. **The case** is the running system. **Walkthrough** is ten steps for presenting it (arrow keys change step, space shows the next thing); it plays recorded runs through the real reducer and policy in the browser. **How it works** explains the loop, where the model sits, what happens in each failure mode, and the design decisions.
 
 The controls in the dashed box at the top right drive the simulated world, not the system:
 
@@ -62,7 +62,7 @@ The case clock waits while a real call is in progress; **Play** carries on when 
 ## Tests
 
 ```sh
-pnpm test        # 82 tests, about 35 s, no network
+pnpm test        # 98 tests, about 40 s, no network
 pnpm typecheck
 pnpm lint
 ```
@@ -71,6 +71,7 @@ Tests run the real reducer, policy and engine on an in-memory Postgres with the 
 
 - `tests/scenarios.test.ts`: every failure mode in the brief, what a person's "try again" does, and values a reader might return that code must refuse to act on.
 - `tests/invariants.test.ts`: random worlds. Each run builds a world from a seed, plays the case to the end, and checks eight rules the design depends on (the case never stops silently, no patient name on a qualifying call, no paperwork to a supplier until it passes, calls only in office hours, and so on). `FUZZ_RUNS=300 pnpm test tests/invariants.test.ts` for a longer soak.
+- `tests/walkthrough.test.ts`: re-records the runs the walkthrough plays and fails if they differ. After a deliberate change in behaviour, run `pnpm walkthrough:record` and check the page's text still holds.
 - `tests/vapi.test.ts`, `tests/gemini.test.ts`, `tests/controls.test.ts`, `tests/rules.test.ts`, `tests/wording.test.ts`, `tests/proxy.test.ts`: the adapters, the demo controls, the Medicare rules, the text-message guard, the passcode gate.
 
 ### How well does the model read?
@@ -106,7 +107,7 @@ src/adapters/ Gemini (reader, writer) and Vapi (telephony, prompts, sync, browse
 src/sim/      MOCK world: scripted suppliers, doctor's office and patient, the faxed pages, AI persona briefs
 src/server/   engine wiring, demo controls, the page's read model
 src/ui/       plain-language text for events and actions, and the case summary
-src/app/      the Next.js app: the case page, the "How it works" page, Server Actions, routes
+src/app/      the Next.js app: the case page, the walkthrough, the "How it works" page, Server Actions, routes
 src/proxy.ts  the optional passcode gate
 scripts/      migrate, play a scenario, eval the reader, configure Vapi
 docs/         the write-up (also as a PDF), research with sources, eval results

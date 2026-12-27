@@ -1,8 +1,8 @@
-# DME back-end coordination
+# DME back-end coordination Agent
 
 The prototype takes one Medicare wheelchair case (Eleanor Martinez, 72, HCPCS K0001) from "the doctor said yes" to "the chair is in her home" with no care advocate doing the work. It calls suppliers, gets the doctor's signed order, checks it, hands off, keeps her informed, and asks a person only when it has run out of things it can do itself.
 
-Demo: https://dme-coordination-agent.vercel.app (passcode sent separately). It has two pages: **The case** (run any failure mode and watch) and **How it works** (the loop, where the model sits, the design decisions). The README says how to run it locally.
+Demo: https://dme-coordination-agent.vercel.app (passcode sent separately). It has three pages: **The case** (run any failure mode and watch), **Walkthrough** (the system in ten pictures) and **How it works** (the loop, where the model sits, the design decisions). The README says how to run it locally.
 
 ## Sequencing: what I built, and how I decided
 
@@ -19,13 +19,13 @@ The hard part of this job is not making a call. It is knowing what to do when so
 TypeScript, Next.js, Postgres (Neon when deployed, an embedded Postgres locally), Vercel. Gemini (`gemini-3.5-flash-lite`) reads. Vapi runs the voice agent.
 
 - **Plain code decides every next step.** A language model does three things only: talks on a call (its task is written by code), reads a transcript or page into a schema where "unknown" is a valid answer, and rewords a text to the patient (code then checks every number, date and name survived). Its output becomes an event only after validation.
-- **Event log plus desired state.** Events are append-only; state is a fold of the log. The policy returns the full set of wanted work, each item with a stable key; the engine reconciles that against a work table. A key runs at most once, so retries, crashes and duplicate webhooks cannot repeat a call or a fax.
+- **Event log plus desired state.** Events are append-only; state is a fold of the log. The policy returns the full set of wanted work, each item with a stable key; the engine reconciles that against a work table. A key is added at most once, so a duplicate webhook or a second look at the case adds nothing. A step cut off by a crash does run again, so voice calls carry an idempotency key; a real fax or SMS provider would need one too.
 - **Everything external is behind an interface** (phone, fax, SMS, reader, writer, clock), each with a simulated version. The engine cannot tell a scripted supplier from a live call.
 - **Domain rules are real.** The six order elements (42 CFR 410.38), the coverage criteria in LCD L33788, K0001's 250 lb limit, assignment, and the 2026/2027 Chicago fee schedule are implemented from sources in `docs/research/`.
 
 Why phone and fax: the brief gives a name, a number and an address for each supplier, and an outside advocate has no account on any supplier or EHR system. Patient-authorised EHR access is read-only, so it cannot place an order. Offices and suppliers exchange orders by fax and phone today. The signed order comes to us first so it can be checked: most improper Medicare payments for manual wheelchairs are documentation failures.
 
-**Evidence.** 82 tests, no network. They include every failure mode, and 24 random worlds on each run that check eight invariants (never stalls silently, no patient name on a qualifying call, no paperwork to a supplier until it passes, calls only in office hours); a 200-world soak passed. Reading: 99.7% of 650 fields correct on 73 scenario transcripts and pages, no false yes. That set is easy, because a script wrote it. So I added 16 hand-written hard transcripts (hedges, corrections, a substitute offered as a favour). The first run found one false yes: "we take Medicare" was read as accepting assignment. I fixed the reader's definition and the agent's follow-up question, and the set now passes. It is a regression set now, not a clean measurement.
+**Evidence.** 98 tests, no network. They include every failure mode, and 24 random worlds on each run that check eight invariants (never stalls silently, no patient name on a qualifying call, no paperwork to a supplier until it passes, calls only in office hours); a 200-world soak passed. Reading: 99.7% of 650 fields correct on 73 scenario transcripts and pages, no false yes. That set is easy, because a script wrote it. So I added 16 hand-written hard transcripts (hedges, corrections, a substitute offered as a favour). The first run found one false yes: "we take Medicare" was read as accepting assignment. I fixed the reader's definition and the agent's follow-up question, and the set now passes. It is a regression set now, not a clean measurement.
 
 ## What is simulated
 

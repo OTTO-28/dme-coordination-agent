@@ -110,7 +110,14 @@ export class TemplateWriter implements Writer {
       case "supplier_found":
         return `Good news, ${first}: ${f.supplierName} can supply your wheelchair and accepts Medicare. We're now waiting on your doctor's signed order.`;
       case "order_signed":
-        return `${f.doctor} has signed your wheelchair order. We're sending it to the supplier to arrange delivery.`;
+        // Say only what is true: the order goes out once there is a supplier and she has been briefed.
+        return `${f.doctor} has signed your wheelchair order. ${
+          !state.primaryId
+            ? "We're still looking for a supplier and will text you when we have one."
+            : state.patient.intro !== "done"
+              ? "A supplier is ready. We need a short call with you before delivery can be arranged."
+              : "We're sending it to the supplier to arrange delivery."
+        }`;
       case "please_call_doctor":
         return `${first}, your doctor's office is slow to return the signed wheelchair order. A call from you often helps: ${f.practice}, ${f.phone}. Just say "please sign and fax back my wheelchair order". We'll keep chasing too.`;
       case "delivery_scheduled":

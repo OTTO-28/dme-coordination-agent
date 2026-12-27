@@ -12,7 +12,7 @@ import { VapiTelephony } from "@/adapters/vapi/telephony";
 import { browserCallToken } from "@/adapters/vapi/token";
 import { createMemoryDb } from "@/engine/db.memory";
 import { Engine } from "@/engine/engine";
-import { calls } from "@/engine/schema";
+import { calls, cases } from "@/engine/schema";
 import { advance, ClockLocked, resetCase, setAnswerer } from "@/server/controls";
 import { DEMO_CASE_ID, ELEANOR } from "@/sim/fixtures";
 import { simPorts } from "@/sim/ports";
@@ -149,6 +149,48 @@ describe("switchboard routing", () => {
     const sim = (vapi.started[0].body.simulations as { scenario: { instructions: string } }[])[0];
     expect(sim.scenario.instructions).toContain("The office fax number is (312) 555-0199.");
     expect(sim.scenario.instructions).toMatch(/Use them only if the caller asks/);
+  });
+
+  it("a step that leaves a live call running does not report the case as quiet, so Play waits for it", async () => {
+    await resetCase(engine, "requestFallsInAHole");
+    await setAnswerer(engine, "pcp", "ai_voice");
+    let liveSteps = 0;
+    for (let i = 0; i < 200; i++) {
+      const r = await advance(engine, { kind: "next" }).catch((err) => (err instanceof ClockLocked ? null : Promise.reject(err)));
+      const live = (await liveCalls()).filter((c) => c.status === "in_progress");
+      if (r && live.length) {
+        liveSteps++;
+        expect(r.quiet).toBe(false);
+      }
+      if (!r) {
+        // Vapi finishes the call; the office says what the script says.
+        for (const [run, [item]] of vapi.items)
+          if (item.status === "running") vapi.items.set(run, [{ ...item, status: "passed", metadata: { call: { transcript: "User: Sunrise Family Medicine.\nAI: Hello..." } } }]);
+        await syncLiveCalls(engine, vapi, ASSISTANT);
+      } else if (r.quiet) break;
+    }
+    expect(liveSteps).toBeGreaterThan(1); // the first call to the office, and the follow-up after the lost fax
+    expect((await engine.loadState(DEMO_CASE_ID)).status).toBe("delivered");
+  });
+
+  it("a finished call is marked ended and recorded together: if recording fails, the call is still open to retry", async () => {
+    await resetCase(engine, "requestFallsInAHole");
+    await setAnswerer(engine, "pcp", "ai_voice");
+    await play();
+    const [call] = (await liveCalls()).filter((c) => c.status === "in_progress");
+    const outcome = { disposition: "answered" as const, transcript: "Office: Sunrise Family Medicine.\nAgent: Hello..." };
+
+    // Break the stored case so that recording the event throws part-way through.
+    const [saved] = await engine.db.select({ state: cases.state }).from(cases);
+    await engine.db.update(cases).set({ state: {} as never });
+    await expect(engine.completeCall(call.id, outcome)).rejects.toThrow();
+    // Marked "ended" with no event, the case would have no call running and nothing scheduled, for good.
+    expect((await liveCalls()).find((c) => c.id === call.id)?.status).toBe("in_progress");
+
+    await engine.db.update(cases).set({ state: saved.state });
+    expect(await engine.completeCall(call.id, outcome)).toBe(true);
+    expect(await engine.nextDueAt()).not.toBeNull(); // reading the transcript is scheduled
+    expect(await engine.completeCall(call.id, outcome)).toBe(false); // a second report changes nothing
   });
 
   it("an AI-voice party that the script says does not pick up costs nothing", async () => {

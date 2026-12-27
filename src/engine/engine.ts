@@ -85,8 +85,11 @@ export class Engine {
    * policy to look again (a timer firing).
    */
   async append(caseId: string, items: NewEvent[]): Promise<CaseState> {
-    const state = await this.commit(caseId, items);
-    return (await this.isStalled(state)) ? this.commit(caseId, [STALLED]) : state;
+    return this.settle(await this.commit(caseId, items));
+  }
+
+  private async settle(state: CaseState): Promise<CaseState> {
+    return (await this.isStalled(state)) ? this.commit(state.caseId, [STALLED]) : state;
   }
 
   /**
@@ -112,11 +115,20 @@ export class Engine {
     return !live;
   }
 
-  private async commit(caseId: string, items: NewEvent[]): Promise<CaseState> {
+  /**
+   * `first` is a row change that belongs with the events (a call marked
+   * ended, together with its call.ended event). It runs under the case lock,
+   * in the same transaction. If it reports that it changed nothing, nothing
+   * is written and the result is null.
+   */
+  private async commit(caseId: string, items: NewEvent[]): Promise<CaseState>;
+  private async commit(caseId: string, items: NewEvent[], first: (tx: Db) => Promise<boolean>): Promise<CaseState | null>;
+  private async commit(caseId: string, items: NewEvent[], first?: (tx: Db) => Promise<boolean>): Promise<CaseState | null> {
     const at = await this.now();
     return this.db.transaction(async (tx) => {
       const [row] = await tx.select().from(cases).where(eq(cases.id, caseId)).for("update");
       if (!row) throw new Error(`No such case: ${caseId}`);
+      if (first && !(await first(tx as unknown as Db))) return null;
       let state: CaseState | null = row.lastSeq === 0 ? null : row.state;
       let seq = row.lastSeq;
 
@@ -162,28 +174,36 @@ export class Engine {
    * Returns false when the call was already complete (a webhook and a poll can both arrive).
    */
   async completeCall(callId: string, outcome: CallOutcome): Promise<boolean> {
+    const [known] = await this.db.select({ caseId: calls.caseId }).from(calls).where(eq(calls.id, callId));
+    if (!known) return false;
     const now = await this.now();
-    const [call] = await this.db
-      .update(calls)
-      .set({
-        status: "ended",
-        disposition: outcome.disposition,
-        transcript: outcome.transcript,
-        recordingUrl: outcome.recordingUrl ?? null,
-        checks: outcome.checks ?? null,
-        // A live call's truth (MOCK) was saved when it was placed; do not erase it.
-        ...(outcome.truth !== undefined ? { truth: outcome.truth } : {}),
-        endedAt: new Date(now),
-      })
-      .where(and(eq(calls.id, callId), eq(calls.status, "in_progress")))
-      .returning();
-    if (!call) return false;
-    await this.append(call.caseId, [
-      {
-        actor: "world",
-        event: { type: "call.ended", callId, disposition: outcome.disposition, transcript: outcome.transcript },
+    // One transaction: the call stops being "in progress" at the same instant its
+    // event and the follow-up work appear. Done in two steps, anyone looking in
+    // between saw a case with no call running and nothing scheduled, and "Play"
+    // stopped there; a crash in between left the case stopped for good.
+    const state = await this.commit(
+      known.caseId,
+      [{ actor: "world", event: { type: "call.ended", callId, disposition: outcome.disposition, transcript: outcome.transcript } }],
+      async (tx) => {
+        const ended = await tx
+          .update(calls)
+          .set({
+            status: "ended",
+            disposition: outcome.disposition,
+            transcript: outcome.transcript,
+            recordingUrl: outcome.recordingUrl ?? null,
+            checks: outcome.checks ?? null,
+            // A live call's truth (MOCK) was saved when it was placed; do not erase it.
+            ...(outcome.truth !== undefined ? { truth: outcome.truth } : {}),
+            endedAt: new Date(now),
+          })
+          .where(and(eq(calls.id, callId), eq(calls.status, "in_progress")))
+          .returning({ id: calls.id });
+        return ended.length > 0;
       },
-    ]);
+    );
+    if (!state) return false;
+    await this.settle(state);
     return true;
   }
 

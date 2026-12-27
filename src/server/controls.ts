@@ -77,7 +77,7 @@ export type Step =
 
 export interface StepResult {
   now: Iso;
-  /** False when "quiet" stopped on its time budget with work still scheduled. */
+  /** True when nothing is scheduled and no call is running. */
   quiet: boolean;
 }
 
@@ -98,7 +98,8 @@ export function advance(engine: Engine, step: Step): Promise<StepResult> {
         if (await liveCall(engine)) break;
       }
     }
-    return { now: await engine.now(), quiet: (await engine.nextDueAt()) === null };
+    // A live call is work in progress: its result will schedule the next step.
+    return { now: await engine.now(), quiet: (await engine.nextDueAt()) === null && !(await liveCall(engine)) };
   });
 }
 

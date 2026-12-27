@@ -106,6 +106,9 @@ export function headline(s: CaseState, next: { text: string; dueAt: Iso } | null
   if (takenOver(s).length && !next) return { status: "handed_over", label: "Handed to a person", text: "A person has taken over the part that was stuck. Nothing more is scheduled." };
   if (live) return { status: "working", label: "On a call", text: `${live}. The case clock waits until the call ends.` };
 
+  // The case clock only moves when the viewer moves it, so an untouched case must say so.
+  if (!Object.keys(s.calls).length) return { status: "working", label: "Ready to run", text: "Press Play, at the top right, to run the case." };
+
   // What are we waiting on? The soonest open promise says it best.
   const promise = s.commitments.filter((c) => c.status === "open").sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
   if (promise) return { status: "working", label: "Working", text: `Waiting on a promise: ${promise.description}, by ${formatLocal(promise.dueAt)}.` };

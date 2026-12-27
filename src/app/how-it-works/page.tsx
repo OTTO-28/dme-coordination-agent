@@ -86,7 +86,7 @@ export default function HowItWorks() {
               A pure function of state and time returns the complete list of work that should be pending. Each item has a stable key, such as <C>call/pcp/2/nudge_order</C>.
             </Box>
             <Box n={4} title="Reconcile">
-              The list is compared with the work table in Postgres: new keys are added, unwanted ones cancelled. A key runs at most once, so a crash or a retry never repeats a call.
+              The list is compared with the work table in Postgres: new keys are added, unwanted ones cancelled. A key is added at most once, so asking again never repeats a finished call.
             </Box>
             <Box n={5} title="Act, through a port" model>
               Due work runs through an interface: phone, fax, SMS, <M>reader</M>, <M>writer</M>. The result comes back as a new event, and the loop turns again.
@@ -230,7 +230,7 @@ export default function HowItWorks() {
               [
                 "Scheduling",
                 "The policy returns the full set of wanted work, keyed; the engine reconciles.",
-                "Idempotent by construction: retries, crashes and duplicate webhooks cannot repeat a call or a fax. Cancelling work is just no longer wanting it.",
+                "A repeated webhook or a second look at the case adds nothing, because the key is already there. A step cut off by a crash does run again, so voice calls carry their own idempotency key. Cancelling work is just no longer wanting it.",
                 "Imperative workflow code that sleeps and resumes.",
               ],
               [

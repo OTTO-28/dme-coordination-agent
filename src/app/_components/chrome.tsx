@@ -2,7 +2,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function TopBar({ at, children, below }: { at: "case" | "how"; children?: ReactNode; below?: ReactNode }) {
+export function TopBar({ at, children, below }: { at: "case" | "walk" | "how"; children?: ReactNode; below?: ReactNode }) {
   const tab = (href: string, label: string, on: boolean) => (
     <Link href={href} aria-current={on ? "page" : undefined} className={`py-1 ${on ? "font-semibold text-ink underline decoration-2 underline-offset-[10px]" : "text-ink-2 hover:text-ink"}`}>
       {label}
@@ -16,6 +16,7 @@ export function TopBar({ at, children, below }: { at: "case" | "how"; children?:
         </Link>
         <nav className="flex items-center gap-5">
           {tab("/", "The case", at === "case")}
+          {tab("/walkthrough", "Walkthrough", at === "walk")}
           {tab("/how-it-works", "How it works", at === "how")}
         </nav>
         {children}

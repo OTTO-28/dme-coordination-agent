@@ -1,0 +1,80 @@
+/** The walkthrough page plays recorded runs. These keep the recordings, and what the page says about them, true. */
+import { describe, expect, it } from "vitest";
+import type { StoredEvent } from "@/core/types";
+import { headline } from "@/ui/summary";
+import { chart, frames, turn, wanted } from "@/walkthrough/model";
+import { RUN_NAMES, type RunName } from "@/walkthrough/names";
+import recorded from "@/walkthrough/runs.json";
+import { recordRuns } from "./record";
+
+const RUNS = recorded as unknown as Record<RunName, StoredEvent[]>;
+const end = (name: RunName) => frames(RUNS[name]).at(-1)!.s;
+
+describe("walkthrough recordings", () => {
+  it("are what the engine does today (if not: pnpm walkthrough:record, then re-read the page's text)", async () => {
+    expect(JSON.parse(JSON.stringify(await recordRuns()))).toEqual(RUNS);
+  });
+
+  it("three of the five failures end in a delivery with nobody involved, two in one question for a person", () => {
+    for (const name of ["baseline", "requestFallsInAHole", "supplierGoesSilent", "orderWrongCode"] as const) {
+      expect(end(name).status, name).toBe("delivered");
+      expect(end(name).escalations, name).toEqual([]);
+    }
+    expect(end("patientGoesQuiet").escalations.map((e) => e.kind)).toEqual(["patient_unreachable"]);
+    expect(end("patientGoesQuiet").order.stage).toBe("valid");
+    expect(end("noSupplierCanServe").escalations.map((e) => e.kind)).toEqual(["no_supplier"]);
+  });
+
+  it("the baseline takes eight days and calls nine suppliers", () => {
+    const s = end("baseline");
+    expect(Object.values(s.suppliers).filter((x) => x.attempts > 0)).toHaveLength(9);
+    expect(Math.round((Date.parse(s.asOf) - Date.parse(s.openedAt)) / 86_400_000) + 1).toBe(8);
+  });
+});
+
+describe("the text that says the order is signed", () => {
+  const text = (name: RunName) => end(name).patient.sms.find((m) => m.kind === "order_signed")!.body;
+  it("never says it is going to a supplier when it is not", () => {
+    expect(text("baseline")).toMatch(/sending it to the supplier/);
+    expect(text("noSupplierCanServe")).toMatch(/still looking for a supplier/);
+    expect(text("patientGoesQuiet")).toMatch(/need a short call with you/);
+  });
+});
+
+describe("walkthrough pictures", () => {
+  it.each(RUN_NAMES)("%s: every call has an end, and overlapping calls never share a row", (name) => {
+    const c = chart(frames(RUNS[name]));
+    for (const b of c.bars) expect(b.to).toBeGreaterThan(b.from);
+    for (const a of c.bars) for (const b of c.bars) if (a !== b && a.lane === b.lane && a.row === b.row) expect(a.to < b.from || b.to < a.from).toBe(true);
+  });
+
+  const at = (name: RunName, find: (e: StoredEvent["event"]) => boolean) => {
+    const fr = frames(RUNS[name]);
+    return turn(fr, fr.findIndex((f) => find(f.e.event)));
+  };
+  const moves = (t: ReturnType<typeof turn>) => Object.fromEntries(t.moves.map((m) => [m.key, m.move]));
+
+  it("a fax number becomes a fax; a text already sent is never sent again", () => {
+    const t = at("baseline", (e) => e.type === "call.facts_extracted" && "faxNumber" in e.facts);
+    expect(moves(t)).toMatchObject({ "fax/pcp/1": "add", "sms/case_started": "done" });
+    expect(t.result.map((r) => r.event.type)).toEqual(["fax.sent"]);
+  });
+
+  it("paperwork arriving on time cancels its deadline check", () => {
+    const t = at("baseline", (e) => e.type === "document.received" && e.kind === "visit_note");
+    expect(moves(t)["wake/commitment/c1"]).toBe("cancel");
+    expect(t.result.map((r) => r.event)).toMatchObject([{ type: "document.extracted", kind: "visit_note" }]);
+  });
+
+  it("a missed date adds a call to the office", () => {
+    const t = at("requestFallsInAHole", (e) => e.type === "commitment.broken");
+    expect(moves(t)).toMatchObject({ "call/pcp/2/nudge_order": "add", "wake/commitment/c1": "ran" });
+  });
+
+  it("an untouched case says it is waiting for Play, not that it is working", () => {
+    const [first, second] = frames(RUNS.baseline);
+    const next = { text: "Call someone", dueAt: wanted(first.s)[0].dueAt };
+    expect(headline(first.s, next, null).label).toBe("Ready to run");
+    expect(headline(second.s, next, null).label).toBe("Working");
+  });
+});
