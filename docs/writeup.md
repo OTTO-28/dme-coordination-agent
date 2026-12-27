@@ -2,7 +2,7 @@
 
 The prototype takes one Medicare wheelchair case (Eleanor Martinez, 72, HCPCS K0001) from "the doctor said yes" to "the chair is in her home" with no care advocate doing the work. It calls suppliers, gets the doctor's signed order, checks it, hands off, keeps her informed, and asks a person only when it has run out of things it can do itself.
 
-Demo: https://dme-coordination-agent.vercel.app (passcode sent separately). It has three pages: **The case** (run any failure mode and watch), **Walkthrough** (the system in ten pictures) and **How it works** (the loop, where the model sits, the design decisions). The README says how to run it locally.
+Demo: https://dme-coordination-agent.vercel.app (passcode sent separately). It has three pages: **The case** (run any failure mode and watch), **Walkthrough** (the system in twelve pictures, with the Medicare rules and sample faxes) and **How it works** (the loop, where the model sits, the design decisions). The README says how to run it locally.
 
 ## Sequencing: what I built, and how I decided
 
@@ -25,7 +25,7 @@ TypeScript, Next.js, Postgres (Neon when deployed, an embedded Postgres locally)
 
 Why phone and fax: the brief gives a name, a number and an address for each supplier, and an outside advocate has no account on any supplier or EHR system. Patient-authorised EHR access is read-only, so it cannot place an order. Offices and suppliers exchange orders by fax and phone today. The signed order comes to us first so it can be checked: most improper Medicare payments for manual wheelchairs are documentation failures.
 
-**Evidence.** 98 tests, no network. They include every failure mode, and 24 random worlds on each run that check eight invariants (never stalls silently, no patient name on a qualifying call, no paperwork to a supplier until it passes, calls only in office hours); a 200-world soak passed. Reading: 99.7% of 650 fields correct on 73 scenario transcripts and pages, no false yes. That set is easy, because a script wrote it. So I added 16 hand-written hard transcripts (hedges, corrections, a substitute offered as a favour). The first run found one false yes: "we take Medicare" was read as accepting assignment. I fixed the reader's definition and the agent's follow-up question, and the set now passes. It is a regression set now, not a clean measurement.
+**Evidence.** 101 tests, no network. They include every failure mode, and 24 random worlds on each run that check eight invariants (never stalls silently, no patient name on a qualifying call, no paperwork to a supplier until it passes, calls only in office hours); a 200-world soak passed. Reading: 99.7% of 650 fields correct on 73 scenario transcripts and pages, no false yes. That set is easy, because a script wrote it. So I added 16 hand-written hard transcripts (hedges, corrections, a substitute offered as a favour). The first run found one false yes: "we take Medicare" was read as accepting assignment. I fixed the reader's definition and the agent's follow-up question, and the set now passes. It is a regression set now, not a clean measurement.
 
 ## What is simulated
 

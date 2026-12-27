@@ -1,10 +1,12 @@
 "use client";
-/** The walkthrough's ten steps, in the order to tell them. */
+/** The walkthrough's twelve steps, in the order to tell them. */
 import type { ReactNode } from "react";
 import { Decisions } from "./decisions";
 import { Machine } from "./failures";
+import { Faxes } from "./faxes";
 import { Judge } from "./judge";
 import { Loop } from "./loop";
+import { Medicare } from "./medicare";
 import { Edges, Job, System } from "./pictures";
 import { Proof } from "./proof";
 import { RunPlayer } from "./run-player";
@@ -29,6 +31,24 @@ export const CHAPTERS: Chapter[] = [
     visual: <Job />,
     point: "Making the calls is the small part. The system is built around knowing what is still owed, by whom, and by when.",
     code: "docs/research/medicare-k0001.md",
+  },
+  {
+    id: "medicare",
+    tab: "Medicare rules",
+    title: "The Medicare rules, in five numbers: 6, 5, 4, 13, 1",
+    say: "Six things on the order, five in the note, four yeses from a supplier, thirteen months, one code. Click a number for the reason behind it.",
+    visual: <Medicare />,
+    point: "A model reads the pages and the calls. These rules are code, so each one can be tested and pointed to.",
+    code: "src/core/rules, docs/research/medicare-k0001.md",
+  },
+  {
+    id: "faxes",
+    tab: "The faxes",
+    title: "Six faxes: what is asked for, what comes back, what goes on",
+    say: "Taken from recorded test runs, with a simulated doctor's office. The numbers on the paper are the same six and five as on the last step.",
+    visual: <Faxes />,
+    point: "Every page is checked by code before the next party sees it.",
+    code: "src/core/packets.ts, src/sim/render.ts, src/core/rules/order.ts",
   },
   {
     id: "case",

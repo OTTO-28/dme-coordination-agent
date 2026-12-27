@@ -5,7 +5,13 @@ import { headline } from "@/ui/summary";
 import { chart, frames, turn, wanted } from "@/walkthrough/model";
 import { RUN_NAMES, type RunName } from "@/walkthrough/names";
 import recorded from "@/walkthrough/runs.json";
-import { recordRuns } from "./record";
+import { NOTE_CRITERIA, type OrderFields } from "@/core/facts";
+import { validateOrder } from "@/core/rules/order";
+import { ELEANOR } from "@/sim/fixtures";
+import { ORDER_CHECKS } from "@/ui/describe";
+import faxes from "@/walkthrough/faxes.json";
+import { RULES } from "@/walkthrough/medicare";
+import { recordFaxes, recordRuns } from "./record";
 
 const RUNS = recorded as unknown as Record<RunName, StoredEvent[]>;
 const end = (name: RunName) => frames(RUNS[name]).at(-1)!.s;
@@ -76,5 +82,28 @@ describe("walkthrough pictures", () => {
     const next = { text: "Call someone", dueAt: wanted(first.s)[0].dueAt };
     expect(headline(first.s, next, null).label).toBe("Ready to run");
     expect(headline(second.s, next, null).label).toBe("Working");
+  });
+});
+
+describe("the Medicare page and the fax samples", () => {
+  it("counts what the code checks", () => {
+    const n = Object.fromEntries(RULES.map((r) => [r.id, r]));
+    expect(RULES.map((r) => r.n)).toEqual([6, 5, 4, 13, 1]);
+    expect(n.order.items).toHaveLength(ORDER_CHECKS.length);
+    expect(n.note.items).toHaveLength(NOTE_CRITERIA.length);
+    expect(n.cost.items.map((i) => i.head).join(" ")).toBe("$7.09 a month $5.32 a month $74.42 in all $292 deductible first");
+    expect(n.cost.ask.a).toContain("$308.02");
+  });
+
+  it("shows the faxes the engine really produces (run `pnpm walkthrough:record` after a deliberate change)", async () => {
+    const { samples, pdfs } = await recordFaxes();
+    expect(samples).toEqual(faxes);
+    expect(Object.keys(pdfs)).toEqual(["order", "note", "stamped"]);
+  });
+
+  it("the good order passes and the stamped one is sent back for the stamp", () => {
+    const fields = (id: string) => (faxes.find((f) => f.id === id)!.content as unknown as { truth: OrderFields }).truth;
+    expect(validateOrder(fields("order"), ELEANOR)).toEqual([]);
+    expect(validateOrder(fields("stamped"), ELEANOR)).toEqual(["stamped_signature"]);
   });
 });

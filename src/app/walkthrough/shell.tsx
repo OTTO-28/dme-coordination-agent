@@ -39,14 +39,14 @@ export function Walkthrough({ step }: { step: string }) {
   return (
     <BeatContext value={beat}>
       <nav aria-label="Steps" className="sticky top-[53px] z-20 border-b border-rule bg-white">
-        <ol className="mx-auto flex max-w-[1240px] gap-x-5 overflow-x-auto px-6">
+        <ol className="mx-auto flex max-w-[1240px] gap-x-3 overflow-x-auto px-6">
           {CHAPTERS.map((x, i) => (
             <li key={x.id} className="shrink-0">
               <button
                 type="button"
                 aria-current={i === at ? "step" : undefined}
                 onClick={(e) => { if (e.detail) e.currentTarget.blur(); go(i); }}
-                className={`border-b-[3px] py-2 text-[13px] ${i === at ? "border-ink font-semibold" : "border-transparent text-ink-2 hover:text-ink"}`}
+                className={`border-b-[3px] py-2 text-[12.5px] ${i === at ? "border-ink font-semibold" : "border-transparent text-ink-2 hover:text-ink"}`}
               >
                 <span className="mr-1 font-mono text-[11px] font-normal text-ink-3">{i + 1}</span>
                 {x.tab}

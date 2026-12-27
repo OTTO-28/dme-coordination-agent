@@ -1,0 +1,179 @@
+[
+ {
+  "id": "request",
+  "direction": "out",
+  "at": "2027-01-04T15:04:00.000Z",
+  "content": {
+   "to": {
+    "fax": "(312) 555-0199",
+    "practice": "Sunrise Family Medicine",
+    "attention": "Maria"
+   },
+   "title": "Request for signature: Standard Written Order",
+   "returnTo": "Fax both pages back to this number.",
+   "alsoNeeded": {
+    "what": "The visit note from the recent appointment",
+    "mustShow": [
+     "A mobility limitation that impairs daily activities (toileting, dressing, bathing…) in the home.",
+     "Why a cane or walker is not enough.",
+     "That the home has room and access for a wheelchair.",
+     "That the wheelchair will be used regularly in the home.",
+     "That the patient can self-propel, or has a caregiver who is available and willing to help."
+    ]
+   },
+   "authorisation": "Patient's signed HIPAA authorisation is attached.",
+   "problemsFound": {
+    "order": [],
+    "visitNote": []
+   },
+   "standardWrittenOrder": {
+    "hcpcs": "K0001",
+    "quantity": 1,
+    "orderDate": "2027-01-04",
+    "signature": "REQUIRED: handwritten or electronic, entered by the practitioner. Stamps are not accepted.",
+    "beneficiaryName": "Eleanor Martinez",
+    "itemDescription": "Standard manual wheelchair",
+    "practitionerName": "Dr. Sarah Chen"
+   }
+  }
+ },
+ {
+  "id": "order",
+  "direction": "in",
+  "at": "2027-01-06T15:04:00.000Z",
+  "content": {
+   "text": "STANDARD WRITTEN ORDER\nPatient: Eleanor Martinez\nOrder date: 2027-01-06\nItem: Standard manual wheelchair (K0001)  Qty: 1\nPractitioner: Dr. Sarah Chen, NPI 1234567893\nSignature: [handwritten signature]  Date: 2027-01-06",
+   "truth": {
+    "mbi": null,
+    "hcpcs": "K0001",
+    "quantity": 1,
+    "orderDate": "2027-01-06",
+    "signature": "handwritten",
+    "signatureDate": "2027-01-06",
+    "beneficiaryName": "Eleanor Martinez",
+    "itemDescription": "Standard manual wheelchair",
+    "practitionerNpi": "1234567893",
+    "practitionerName": "Dr. Sarah Chen"
+   }
+  }
+ },
+ {
+  "id": "note",
+  "direction": "in",
+  "at": "2027-01-06T15:04:00.000Z",
+  "content": {
+   "text": "OFFICE VISIT NOTE\nPatient: Eleanor Martinez, 72 F\nProvider: Dr. Sarah Chen, Sunrise Family Medicine\nChief complaint: Increasing difficulty walking at home.\nHistory: Severe bilateral knee osteoarthritis; cannot walk to the bathroom or kitchen without stopping; two falls this month. Trialled a cane and a front-wheeled walker; both unsafe due to knee buckling and poor endurance.\nHome and support: Single-level apartment with elevator; doorways and hallways allow wheelchair passage. Adequate upper-body strength to self-propel short distances; daughter available daily to assist.\nExam: Antalgic gait, bilateral knee crepitus, quadriceps 4/5.\nPlan: Patient motivated; will use the wheelchair daily for toileting, meals and dressing. Standard manual wheelchair ordered. Follow up in 3 months.",
+   "truth": {
+    "homeAccess": {
+     "status": "yes",
+     "evidence": "Single-level apartment with elevator; doorways and hallways allow wheelchair passage."
+    },
+    "willUseRegularly": {
+     "status": "yes",
+     "evidence": "Patient motivated; will use the wheelchair daily for toileting, meals and dressing."
+    },
+    "mobilityLimitation": {
+     "status": "yes",
+     "evidence": "Severe bilateral knee osteoarthritis; cannot walk to the bathroom or kitchen without stopping; two falls this month."
+    },
+    "selfPropelOrCaregiver": {
+     "status": "yes",
+     "evidence": "Adequate upper-body strength to self-propel short distances; daughter available daily to assist."
+    },
+    "caneWalkerInsufficient": {
+     "status": "yes",
+     "evidence": "Trialled a cane and a front-wheeled walker; both unsafe due to knee buckling and poor endurance."
+    }
+   }
+  }
+ },
+ {
+  "id": "stamped",
+  "direction": "in",
+  "at": "2027-01-06T15:04:00.000Z",
+  "content": {
+   "text": "STANDARD WRITTEN ORDER\nPatient: Eleanor Martinez\nOrder date: 2027-01-06\nItem: Standard manual wheelchair (K0001)  Qty: 1\nPractitioner: Dr. Sarah Chen, NPI 1234567893\nSignature: [rubber stamp]  Date: 2027-01-06",
+   "truth": {
+    "mbi": null,
+    "hcpcs": "K0001",
+    "quantity": 1,
+    "orderDate": "2027-01-06",
+    "signature": "stamp",
+    "signatureDate": "2027-01-06",
+    "beneficiaryName": "Eleanor Martinez",
+    "itemDescription": "Standard manual wheelchair",
+    "practitionerNpi": "1234567893",
+    "practitionerName": "Dr. Sarah Chen"
+   }
+  }
+ },
+ {
+  "id": "correction",
+  "direction": "out",
+  "at": "2027-01-06T15:06:00.000Z",
+  "content": {
+   "to": {
+    "fax": "(312) 555-0199",
+    "practice": "Sunrise Family Medicine",
+    "attention": "Maria"
+   },
+   "title": "Correction needed: Standard Written Order",
+   "returnTo": "Fax both pages back to this number.",
+   "alsoNeeded": {
+    "what": "The visit note from the recent appointment",
+    "mustShow": [
+     "A mobility limitation that impairs daily activities (toileting, dressing, bathing…) in the home.",
+     "Why a cane or walker is not enough.",
+     "That the home has room and access for a wheelchair.",
+     "That the wheelchair will be used regularly in the home.",
+     "That the patient can self-propel, or has a caregiver who is available and willing to help."
+    ]
+   },
+   "authorisation": "Patient's signed HIPAA authorisation is attached.",
+   "problemsFound": {
+    "order": [
+     "The signature is a stamp. Medicare requires a handwritten or electronic signature."
+    ],
+    "visitNote": []
+   },
+   "standardWrittenOrder": {
+    "hcpcs": "K0001",
+    "quantity": 1,
+    "orderDate": "2027-01-06",
+    "signature": "REQUIRED: handwritten or electronic, entered by the practitioner. Stamps are not accepted.",
+    "beneficiaryName": "Eleanor Martinez",
+    "itemDescription": "Standard manual wheelchair",
+    "practitionerName": "Dr. Sarah Chen"
+   }
+  }
+ },
+ {
+  "id": "handoff",
+  "direction": "out",
+  "at": "2027-01-06T15:04:00.000Z",
+  "content": {
+   "to": "Northside CarePlus Equipment",
+   "ask": [
+    "Confirm you will supply and bill K0001, not a substitute.",
+    "Confirm you accept Medicare assignment for all 13 rental months.",
+    "Give a delivery date."
+   ],
+   "item": {
+    "hcpcs": "K0001",
+    "quantity": 1,
+    "description": "Standard manual wheelchair"
+   },
+   "title": "DME order hand-off",
+   "patient": {
+    "name": "Eleanor Martinez",
+    "phone": "(773) 555-0100",
+    "address": "4821 N Damen Ave, Apt 2B, Chicago, IL 60625",
+    "coverage": "Original Medicare (Part B), no supplemental plan"
+   },
+   "attached": {
+    "visitNote": "in_doc_16_note",
+    "signedOrder": "in_doc_16_order"
+   }
+  }
+ }
+]

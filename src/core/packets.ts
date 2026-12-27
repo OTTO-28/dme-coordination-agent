@@ -51,6 +51,6 @@ export function buildPacket(
     },
     problemsFound: { order: details.defects ?? [], visitNote: details.missing ?? [] },
     authorisation: "Patient's signed HIPAA authorisation is attached.",
-    returnTo: "Fax back to this number, or sign online with the link on the cover page.",
+    returnTo: "Fax both pages back to this number.",
   };
 }

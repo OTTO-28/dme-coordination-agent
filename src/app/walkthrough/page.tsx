@@ -1,5 +1,5 @@
 /**
- * The guided version, for presenting: ten steps, one picture each. The
+ * The guided version, for presenting: twelve steps, one picture each. The
  * pictures play recorded runs through the real reducer, policy and rules.
  */
 import type { Metadata } from "next";
