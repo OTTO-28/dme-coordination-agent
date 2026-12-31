@@ -31,6 +31,8 @@ function line(at: Place, order: string[]): { near: Spot; far: Spot } {
   return { near: [A.x + A.w, A.y + A.h / 2], far: [S.x - 10, S.y + (order.indexOf(at) + 0.5) * S.row] };
 }
 /** A point part of the way along, so things rest beside a box and not on top of it. */
+/** Where the delivered chair comes to rest: inside Eleanor's box. */
+const CHAIR_HOME: Spot = [L.x + L.w - 38, BOXES.patient.y + BOXES.patient.h - 36];
 const along = ([x0, y0]: Spot, [x1, y1]: Spot, t: number): Spot => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
 
 const fly = (a: Spot, b: Spot, d: number, extra: Record<string, string> = {}) =>
@@ -75,9 +77,15 @@ export function Flow({ fr, at, dwell, above }: { fr: Frame[]; at: number; dwell:
         })}
         {(asked || moving.some((m) => m.what === "ask")) && <line x1={A.x} x2={L.x + L.w} y1={187} y2={187} stroke={HUMAN} strokeWidth={1.8} className="wt-show" />}
 
-        <Eleanor s={s} live={talking.includes("patient")} />
+        <Eleanor s={s} live={talking.includes("patient")} arriving={moving.some((m) => m.what === "chair")} />
         <Person asked={asked?.brief.decisionNeeded} />
         <Office s={s} live={talking.includes("pcp")} />
+        {/* The chair passes behind the agent: it goes from the supplier to her, not through our hands. */}
+        <g key={`chair${at}`}>
+          {moving.filter((m) => m.what === "chair").map((m) => (
+            <Moving key={m.what} m={m} order={order} dwell={dwell} />
+          ))}
+        </g>
         <Agent s={s} reading={moving.find((m) => m.what === "read")} at={at} source={reads(fr[at])} dwell={dwell} />
 
         <Text x={S.x - 6} y={14} lines="12 suppliers, nearest first" size={12} weight={600} fill={INK3} />
@@ -87,7 +95,7 @@ export function Flow({ fr, at, dwell, above }: { fr: Frame[]; at: number; dwell:
 
         {/* Keyed by the event, so stepping back or forward plays it again. */}
         <g key={at}>
-          {moving.map((m) => (
+          {moving.filter((m) => m.what !== "chair").map((m) => (
             <Moving key={m.what} m={m} order={order} dwell={dwell} />
           ))}
         </g>
@@ -107,10 +115,11 @@ function Moving({ m, order, dwell }: { m: Motion; order: string[]; dwell: number
   const d = Math.min(900, dwell * 0.75);
   if (m.what === "read") return null; // drawn inside the agent
   if (m.what === "chair") {
+    // It has to be home before the next event replaces this one, at any speed.
     const { far } = line(m.from, order);
     return (
-      <g className="wt-fly" style={fly([far[0] - 20, far[1]], [L.x + L.w + 34, 40], 1300, {})}>
-        <Glyph what="chair" color={OK} size={1.5} />
+      <g className="wt-fly" style={fly([far[0] - 20, far[1]], CHAIR_HOME, Math.min(1300, dwell * 0.8))}>
+        <Glyph what="chair" color={OK} size={1.3} />
       </g>
     );
   }
@@ -143,7 +152,7 @@ function Moving({ m, order, dwell }: { m: Motion; order: string[]; dwell: number
 
 // ── The parties ───────────────────────────────────────────────────────────
 
-function Frame_({ y, h, stroke = INK, live = false, children }: { y: number; h: number; stroke?: string; live?: boolean; children: ReactNode }) {
+function Panel({ y, h, stroke = INK, live = false, children }: { y: number; h: number; stroke?: string; live?: boolean; children: ReactNode }) {
   return (
     <g>
       <rect x={L.x} y={y} width={L.w} height={h} rx={3} fill="#fff" className="wt-ease" stroke={live ? LINK : stroke} strokeWidth={live ? 2.2 : 1.5} />
@@ -153,7 +162,7 @@ function Frame_({ y, h, stroke = INK, live = false, children }: { y: number; h: 
 }
 
 /** The promise code is watching for this party, or the one it last broke. */
-function Promise_({ s, kind, x, y }: { s: CaseState; kind: "pcp" | "patient"; x: number; y: number }) {
+function Watching({ s, kind, x, y }: { s: CaseState; kind: "pcp" | "patient"; x: number; y: number }) {
   const c = s.commitments.filter((c) => (kind === "pcp" ? c.by.kind === "pcp" : c.kind === "deliver_equipment") && c.status !== "void").at(-1);
   if (!c) return null;
   const color = c.status === "open" ? LINK : c.status === "kept" ? OK : BAD;
@@ -169,20 +178,26 @@ function Promise_({ s, kind, x, y }: { s: CaseState; kind: "pcp" | "patient"; x:
   );
 }
 
-function Eleanor({ s, live }: { s: CaseState; live: boolean }) {
+function Eleanor({ s, live, arriving }: { s: CaseState; live: boolean; arriving: boolean }) {
   const { y, h } = BOXES.patient;
   const done = s.status === "delivered";
   const last = s.patient.sms.at(-1);
   const state = done ? "Her wheelchair is here" : live ? "On the phone" : s.patient.intro === "done" ? "Knows the plan" : s.patient.attempts ? `Missed ${s.patient.attempts} call${s.patient.attempts > 1 ? "s" : ""}` : "Waiting for a wheelchair";
   return (
-    <Frame_ y={y} h={h} live={live} stroke={done ? OK : INK}>
+    <Panel y={y} h={h} live={live} stroke={done ? OK : INK}>
       <Text x={L.x + 14} y={y + 25} lines="Eleanor" size={15} weight={600} fill={INK} />
       <Text x={L.x + 14} y={y + 45} lines={state} size={12.5} fill={done ? OK : !live && s.patient.intro === "pending" && s.patient.attempts ? BAD : INK2} weight={done ? 600 : 400} />
       {last && (
         <Text key={last.kind + last.at} x={L.x + 14} y={y + 66} lines={`Last text: ${last.kind.replaceAll("_", " ")}`} size={12} fill={INK3} />
       )}
-      {!done && <Promise_ s={s} kind="patient" x={L.x + 14} y={y + h - 14} />}
-    </Frame_>
+      {!done && <Watching s={s} kind="patient" x={L.x + 14} y={y + h - 14} />}
+      {/* Once it has arrived it stays. While it is on its way, the moving one is the only one. */}
+      {done && !arriving && (
+        <g transform={`translate(${CHAIR_HOME[0]} ${CHAIR_HOME[1]})`}>
+          <Glyph what="chair" color={OK} size={1.3} />
+        </g>
+      )}
+    </Panel>
   );
 }
 
@@ -193,12 +208,12 @@ function Office({ s, live }: { s: CaseState; live: boolean }) {
   const sentBack = stage === "awaiting_documents" && s.order.signedOrder && !s.order.signedOrder.defects;
   const word = sentBack ? "Sent the pages back" : { not_started: "Nothing in writing yet", contacting_office: "Asking for the order", awaiting_documents: "Has the request", needs_correction: "Asked to fix the order", valid: "Order signed and correct" }[stage];
   return (
-    <Frame_ y={y} h={h} live={live}>
+    <Panel y={y} h={h} live={live}>
       <Text x={L.x + 14} y={y + 25} lines="Doctor's office" size={15} weight={600} fill={INK} />
       <Text x={L.x + 14} y={y + 45} lines={live ? "On the phone" : who} size={12.5} />
       <Text x={L.x + 14} y={y + 66} lines={word} size={12} fill={stage === "valid" ? OK : INK3} weight={stage === "valid" ? 600 : 400} />
-      <Promise_ s={s} kind="pcp" x={L.x + 14} y={y + h - 14} />
-    </Frame_>
+      <Watching s={s} kind="pcp" x={L.x + 14} y={y + h - 14} />
+    </Panel>
   );
 }
 
@@ -208,10 +223,10 @@ function Person({ asked }: { asked?: string }) {
   const cut = words.findIndex((_, i) => words.slice(0, i + 1).join(" ").length > 33);
   const lines = !asked ? ["Not needed so far"] : cut < 0 ? [asked] : [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
   return (
-    <Frame_ y={y} h={h} stroke={asked ? HUMAN : RULE}>
+    <Panel y={y} h={h} stroke={asked ? HUMAN : RULE}>
       <Text x={L.x + 14} y={y + 23} lines="A person" size={14} weight={600} fill={asked ? HUMAN : INK3} />
       <Text x={L.x + 14} y={y + 41} lines={lines} size={12} fill={asked ? INK2 : INK3} />
-    </Frame_>
+    </Panel>
   );
 }
 

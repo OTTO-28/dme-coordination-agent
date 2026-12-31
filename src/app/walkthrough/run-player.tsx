@@ -88,6 +88,7 @@ export interface RunChoice {
 export function RunPlayer({ choices }: { choices: RunChoice[] }) {
   const [name, setName] = useState(choices[0].name);
   const [view, setView] = useState<View>("movement");
+  const [speed, setSpeed] = useState(1);
   const choice = choices.find((c) => c.name === name)!;
   return (
     <div>
@@ -102,19 +103,18 @@ export function RunPlayer({ choices }: { choices: RunChoice[] }) {
           <Choices label="How to show it" value={view} onChange={setView} options={[...VIEWS]} />
         </div>
       </div>
-      <Player key={name} name={name} start={choice.start ?? 0} view={view} above={choices.length > 1 ? 372 : 325} />
+      <Player key={name} name={name} start={choice.start ?? 0} view={view} speed={speed} setSpeed={setSpeed} above={choices.length > 1 ? 372 : 325} />
     </div>
   );
 }
 
-function Player({ name, start, view, above }: { name: RunName; start: number; view: View; above: number }) {
+function Player({ name, start, view, above, speed, setSpeed }: { name: RunName; start: number; view: View; above: number; speed: number; setSpeed: (n: number) => void }) {
   const events = RUNS[name];
   const fr = useMemo(() => frames(events), [events]);
   const ch = useMemo(() => chart(fr), [fr]);
   const decided = useMemo(() => consequences(events), [events]);
   const [at, setAt] = useState(start);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
   const last = ch.cols - 1;
   const running = playing && at < last;
   // Days between this event and the one before it: most of a case is waiting.

@@ -55,7 +55,7 @@ export const CHAPTERS: Chapter[] = [
     tab: "One case",
     title: "One case, from the doctor's yes to the delivered chair",
     say: "A recorded test run, with scripted answers standing in for the model. The agent works on three things at once, then hands off.",
-    visual: <RunPlayer choices={[{ name: "baseline", label: "Baseline", watch: "Suppliers are called two at a time, nearest first. The search stops as soon as two qualify." }]} />,
+    visual: <RunPlayer choices={[{ name: "baseline", label: "Baseline", watch: "Suppliers are called nearest first, never more than two at once. The search stops as soon as two qualify." }]} />,
     point: "Eight days, nine suppliers called, and nobody on our side had to do anything.",
     code: "src/sim/scenarios.ts, src/walkthrough/runs.json",
   },

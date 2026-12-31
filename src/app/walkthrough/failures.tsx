@@ -139,7 +139,7 @@ export function Machine() {
           const dir = m.to > m.from ? 1 : -1;
           return (
             <g key={i}>
-              {last && <circle key={`${id}${i}`} r={6} fill={m.tone === "bad" ? BAD : m.tone === "model" ? "var(--color-model)" : LINK} className="wt-fly" style={{ "--x0": `${x(m.from)}px`, "--y0": `${y(i)}px`, "--x1": `${x(m.to)}px`, "--y1": `${y(i)}px`, "--d": "0.7s" } as CSSProperties} />}
+              {last && <circle key={`${id}${i}`} r={6} fill={m.tone === "bad" ? BAD : m.tone === "model" ? "var(--color-model)" : LINK} className="wt-fly wt-leave" style={{ "--x0": `${x(m.from)}px`, "--y0": `${y(i)}px`, "--x1": `${x(m.to)}px`, "--y1": `${y(i)}px`, "--d": "0.7s" } as CSSProperties} />}
               <Arrow d={`M${x(m.from) + dir * 4},${y(i)} H${x(m.to) - dir * 4}`} tone={last && !m.tone ? "link" : (m.tone ?? "ink")} />
               <rect x={(x(m.from) + x(m.to)) / 2 - m.text.length * 3.3 - 4} y={y(i) - 21} width={m.text.length * 6.6 + 8} height={16} fill="#fff" />
               <Text x={(x(m.from) + x(m.to)) / 2} y={y(i) - 8} lines={m.text} size={12.5} fill={INK2} anchor="middle" />
