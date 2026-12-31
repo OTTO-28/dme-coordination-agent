@@ -1,12 +1,13 @@
 "use client";
 /**
- * A recorded case, drawn as a chart and played back. One column per event,
- * one lane per party. Everything under the chart (promises, wanted work) is
- * computed here, in the browser, by the same reducer and policy the server runs.
+ * A recorded case, played back. "Movement" shows the parties and what travels
+ * between them; "Timeline" shows the whole case as a chart, one column per
+ * event and one lane per party. Everything on both is computed here, in the
+ * browser, by the same reducer and policy the server runs.
  */
 import { useEffect, useMemo, useState } from "react";
-import { formatDay, formatLocal } from "@/core/time";
-import type { StoredEvent } from "@/core/types";
+import { formatDay, formatLocal, isoDate } from "@/core/time";
+import type { CaseEvent, StoredEvent } from "@/core/types";
 import { consequences } from "@/ui/consequences";
 import { ACTOR, describeAction, describeEvent, partyName } from "@/ui/describe";
 import { journey } from "@/ui/summary";
@@ -15,6 +16,7 @@ import type { RunName } from "@/walkthrough/names";
 import recorded from "@/walkthrough/runs.json";
 import { ACTOR_STYLE } from "../_components/ui";
 import { Choices, mainButton, plainButton, useBeat } from "./beat";
+import { Flow } from "./flow";
 import { BAD, HUMAN, INK, INK2, INK3, LINK, MODEL, OK, RULE } from "./svg";
 
 const RUNS = recorded as unknown as Record<RunName, StoredEvent[]>;
@@ -47,8 +49,32 @@ function fit(name: string, room: number): string {
   return out;
 }
 
-/** Events worth a longer look while playing. */
-const SLOW = new Set(["call.facts_extracted", "document.extracted", "commitment.broken", "supplier.failed", "escalation.raised"]);
+/** How long each event stays on screen while playing, in milliseconds: long enough to follow what moves. */
+const DWELL: Partial<Record<CaseEvent["type"], number>> = {
+  "case.opened": 700,
+  "call.started": 600,
+  "call.ended": 850,
+  "call.facts_extracted": 1700,
+  "fax.sent": 1500,
+  "document.received": 1100,
+  "document.extracted": 1700,
+  "sms.sent": 1200,
+  "commitment.broken": 2200,
+  "supplier.failed": 2000,
+  "escalation.raised": 2600,
+};
+const dwellOf = (e: CaseEvent) => DWELL[e.type] ?? 1000;
+/** Extra time when the calendar has moved on. */
+const NEW_DAY = 900;
+const VIEWS = [
+  { value: "movement", label: "Movement" },
+  { value: "timeline", label: "Timeline" },
+] as const;
+type View = (typeof VIEWS)[number]["value"];
+const SPEEDS = [
+  { value: 1, label: "1×" },
+  { value: 2, label: "2×" },
+];
 
 export interface RunChoice {
   name: RunName;
@@ -61,6 +87,7 @@ export interface RunChoice {
 
 export function RunPlayer({ choices }: { choices: RunChoice[] }) {
   const [name, setName] = useState(choices[0].name);
+  const [view, setView] = useState<View>("movement");
   const choice = choices.find((c) => c.name === name)!;
   return (
     <div>
@@ -69,27 +96,36 @@ export function RunPlayer({ choices }: { choices: RunChoice[] }) {
           <Choices label="What goes wrong" value={name} onChange={setName} options={choices.map((c) => ({ value: c.name, label: c.label }))} />
         </div>
       )}
-      <p className="mb-3 text-[14px] text-ink-2">{choice.watch}</p>
-      <Player key={name} name={name} start={choice.start ?? 0} />
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <p className="text-[14px] text-ink-2">{choice.watch}</p>
+        <div className="text-xs">
+          <Choices label="How to show it" value={view} onChange={setView} options={[...VIEWS]} />
+        </div>
+      </div>
+      <Player key={name} name={name} start={choice.start ?? 0} view={view} above={choices.length > 1 ? 372 : 325} />
     </div>
   );
 }
 
-function Player({ name, start }: { name: RunName; start: number }) {
+function Player({ name, start, view, above }: { name: RunName; start: number; view: View; above: number }) {
   const events = RUNS[name];
   const fr = useMemo(() => frames(events), [events]);
   const ch = useMemo(() => chart(fr), [fr]);
   const decided = useMemo(() => consequences(events), [events]);
   const [at, setAt] = useState(start);
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const last = ch.cols - 1;
   const running = playing && at < last;
+  // Days between this event and the one before it: most of a case is waiting.
+  const gap = at ? Math.round((Date.parse(isoDate(events[at].at)) - Date.parse(isoDate(events[at - 1].at))) / 86_400_000) : 0;
+  const dwell = dwellOf(events[at].event) / speed;
 
   useEffect(() => {
     if (!running) return;
-    const t = setTimeout(() => setAt((i) => Math.min(last, i + 1)), SLOW.has(events[at].event.type) ? 1100 : 420);
+    const t = setTimeout(() => setAt((i) => Math.min(last, i + 1)), dwell + (gap ? NEW_DAY / speed : 0));
     return () => clearTimeout(t);
-  }, [running, at, last, events]);
+  }, [running, at, last, dwell, gap, speed]);
 
   useBeat(() => {
     if (at >= last) return false;
@@ -124,8 +160,28 @@ function Player({ name, start }: { name: RunName; start: number }) {
   const next = wanted(s).filter((w) => !(w.action.kind === "send_sms" && s.patient.sms.some((m) => m.kind === (w.action as { sms: string }).sms)));
   const style = ACTOR_STYLE[e.actor];
 
+  const play = (
+    <button type="button" className={`${mainButton} w-[5rem]`} onClick={(ev) => { if (ev.detail) ev.currentTarget.blur(); if (at >= last) setAt(0); setPlaying(!running); }}>
+      {running ? "Pause" : at >= last ? "Replay" : "Play"}
+    </button>
+  );
+
   return (
     <div>
+      {view === "movement" && (
+        <div className="mb-1 flex items-baseline gap-3 border-t border-rule pt-2 text-[13px]">
+          {play}
+          <p className="ml-1 w-[160px] shrink-0 font-mono text-[12.5px] font-semibold">{formatLocal(e.at)}</p>
+          {gap > 0 && (
+            <p key={at} className="wt-rise shrink-0 text-[13px] font-semibold text-link">
+              {gap === 1 ? "The next day" : `${gap} days later`}
+            </p>
+          )}
+          <p className="min-w-0 truncate text-[15px] font-semibold">{text.title}</p>
+        </div>
+      )}
+      {view === "movement" && <Flow fr={fr} at={at} dwell={dwell} above={above} />}
+      {view === "timeline" && <>
       <ol className="mb-3 grid grid-cols-5 gap-x-3 text-xs">
         {journey(s).map((j) => (
           <li key={j.key} className={`border-t-[3px] pt-1 ${j.state === "done" ? "border-ok" : j.state === "active" ? "border-link" : j.state === "blocked" ? "border-bad" : "border-rule"}`}>
@@ -233,11 +289,11 @@ function Player({ name, start }: { name: RunName; start: number }) {
           <path d={`M${x(at) - 5},17 h10 l-5,7 z`} fill={LINK} />
         </svg>
       </div>
+      </>}
+      {view === "movement" && <Scrub days={ch.days} cols={ch.cols} at={at} go={go} />}
 
       <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-2 border-b border-rule pb-3 text-[13px]">
-        <button type="button" className={`${mainButton} w-[5rem]`} onClick={(ev) => { if (ev.detail) ev.currentTarget.blur(); if (at >= last) setAt(0); setPlaying(!running); }}>
-          {running ? "Pause" : at >= last ? "Replay" : "Play"}
-        </button>
+        {view === "timeline" && play}
         <button type="button" aria-label="Previous event" className={plainButton} disabled={at === 0} onClick={() => go(at - 1)}>
           ‹ Back
         </button>
@@ -250,7 +306,10 @@ function Player({ name, start }: { name: RunName; start: number }) {
         <span className="font-mono text-xs text-ink-3">
           event {at + 1} of {ch.cols}
         </span>
-        <Legend />
+        <span className="ml-3 text-xs">
+          <Choices label="Speed" value={speed} onChange={setSpeed} options={SPEEDS} />
+        </span>
+        {view === "timeline" ? <Legend /> : <p className="ml-auto text-xs text-ink-3"><span className="text-model">Amber</span>: the model read it. <span className="text-link">Blue</span>: on the phone, or a promise still open.</p>}
       </div>
 
       <div className="grid grid-cols-1 gap-x-10 gap-y-4 pt-3 md:grid-cols-[1.35fr_1fr_1fr]">
@@ -260,7 +319,7 @@ function Player({ name, start }: { name: RunName; start: number }) {
             <span className={`h-2 w-2 ${style.marker}`} />
             <span className={style.text}>{ACTOR[e.actor].label}</span>
           </p>
-          <p className="mt-1 text-[15px] font-semibold leading-snug">{text.title}</p>
+          {view === "timeline" && <p className="mt-1 text-[15px] font-semibold leading-snug">{text.title}</p>}
           {(decided[e.seq] ?? []).map((l) => (
             <p key={l} className="mt-1 text-[13px]">
               <span className="font-semibold">Code decided:</span> {l}
@@ -320,6 +379,28 @@ function Player({ name, start }: { name: RunName; start: number }) {
             ))}
           </ul>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** The days of the case, as a bar to click on. Each event has the same width, so quiet days are short. */
+function Scrub({ days, cols, at, go }: { days: { from: number; to: number; label: string }[]; cols: number; at: number; go: (i: number) => void }) {
+  return (
+    <div
+      className="relative mt-1 flex h-[26px] cursor-pointer select-none"
+      onClick={(ev) => {
+        const r = ev.currentTarget.getBoundingClientRect();
+        go(Math.floor(((ev.clientX - r.left) / r.width) * cols));
+      }}
+    >
+      {days.map((d) => (
+        <div key={d.label} title={d.label} style={{ width: `${((d.to - d.from + 1) / cols) * 100}%` }} className="border-l border-ink/40 pl-1.5 text-[11px] text-ink-3">
+          <span className="block overflow-hidden whitespace-nowrap">{d.label}</span>
+        </div>
+      ))}
+      <div className="absolute inset-x-0 bottom-0 h-[4px] bg-rule">
+        <div className="h-full bg-link transition-[width] duration-300" style={{ width: `${((at + 1) / cols) * 100}%` }} />
       </div>
     </div>
   );

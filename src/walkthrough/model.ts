@@ -251,3 +251,92 @@ export function turn(fr: Frame[], i: number): Turn {
     result,
   };
 }
+
+// ── What moves between the parties ────────────────────────────────────────
+
+/** A place in the moving picture: the agent, a party, or one supplier by id. */
+export type Place = "agent" | "patient" | "pcp" | "person" | `s${string}`;
+
+/**
+ * What the picture shows for one event.
+ *   ring     the agent dials             words   what they said comes back
+ *   page     a fax                       text    a text message
+ *   miss     nobody answered, or a supplier was dropped
+ *   alarm    a promised time passed
+ *   read     the model reads, then code gives its verdict
+ *   ask      a question to a person, or their answer
+ *   chair    she says it arrived
+ */
+export interface Motion {
+  what: "ring" | "words" | "page" | "text" | "miss" | "alarm" | "read" | "ask" | "chair";
+  from: Place;
+  to: Place;
+  label?: string;
+  outcome: Outcome;
+}
+
+export const placeOf = (p: Party): Place => (p.kind === "supplier" ? (p.id as Place) : p.kind);
+
+const PAGE = { order_request: "order to sign", order_correction: "what to fix", supplier_handoff: "order and note" };
+
+/** Code's conclusion after a reading, in a few words. It compares the case before and after; it judges nothing itself. */
+function verdict(a: CaseState, b: CaseState, e: Extract<CaseEvent, { type: "call.facts_extracted" | "document.extracted" }>): { label: string; outcome: Outcome } {
+  if (e.type === "document.extracted") {
+    const problems = e.kind === "signed_order" ? b.order.signedOrder?.defects : b.order.visitNote?.missing;
+    if (problems?.length) return { label: "does not pass", outcome: "bad" };
+    return { label: e.kind === "signed_order" ? "all six are there" : "all five are shown", outcome: "good" };
+  }
+  const { party } = b.calls[e.callId];
+  if (party.kind === "supplier") {
+    const was = a.suppliers[party.id].status;
+    const is = b.suppliers[party.id].status;
+    if (is === "disqualified" || is === "failed") return { label: is === "failed" ? "dropped" : "ruled out", outcome: "bad" };
+    if (is === "qualified" && was !== "qualified") return { label: "qualified", outcome: "good" };
+    if (is === "retry") return { label: "call back later", outcome: "none" };
+  }
+  if (b.status === "delivered") return { label: "delivered", outcome: "good" };
+  if (b.handoff.stage === "chasing" && a.handoff.stage !== "chasing") return { label: "chase the supplier", outcome: "bad" };
+  if (b.commitments.length > a.commitments.length) return { label: "a date to watch", outcome: "none" };
+  if (b.order.packetDue && !a.order.packetDue) return { label: b.order.packetsSent ? "fax it again" : "fax the order", outcome: "none" };
+  if (b.patient.intro !== a.patient.intro) return { label: "answers recorded", outcome: "good" };
+  return { label: "recorded", outcome: "none" };
+}
+
+export function motions(fr: Frame[], i: number): Motion[] {
+  const { e: { event: e }, s } = fr[i];
+  const prev = i ? fr[i - 1].s : s;
+  switch (e.type) {
+    case "call.started":
+      return [{ what: "ring", from: "agent", to: placeOf(e.party), outcome: "none" }];
+    case "call.ended": {
+      const at = placeOf(s.calls[e.callId].party);
+      if (e.disposition === "answered") return [{ what: "words", from: at, to: "agent", outcome: "none" }];
+      return [{ what: "miss", from: at, to: at, label: e.disposition === "voicemail" ? "voicemail" : "no answer", outcome: "bad" }];
+    }
+    case "call.facts_extracted": {
+      const read: Motion = { what: "read", from: "agent", to: "agent", ...verdict(prev, s, e) };
+      if (s.status !== "delivered" || prev.status === "delivered") return [read];
+      return [read, { what: "chair", from: s.handoff.supplierId as Place, to: "patient", outcome: "good" }];
+    }
+    case "document.extracted":
+      return [{ what: "read", from: "agent", to: "agent", ...verdict(prev, s, e) }];
+    case "fax.sent":
+      return [{ what: "page", from: "agent", to: placeOf(e.to), label: PAGE[e.packet], outcome: "none" }];
+    case "document.received":
+      return [{ what: "page", from: "pcp", to: "agent", label: e.kind === "signed_order" ? "signed order" : "visit note", outcome: "none" }];
+    case "sms.sent":
+      return [{ what: "text", from: "agent", to: "patient", label: e.kind.replaceAll("_", " "), outcome: "none" }];
+    case "commitment.broken": {
+      const at = placeOf(prev.commitments.find((c) => c.id === e.commitmentId)!.by);
+      return [{ what: "alarm", from: at, to: at, label: "promise missed", outcome: "bad" }];
+    }
+    case "supplier.failed":
+      return [{ what: "miss", from: e.supplierId as Place, to: e.supplierId as Place, label: "dropped", outcome: "bad" }];
+    case "escalation.raised":
+      return [{ what: "ask", from: "agent", to: "person", label: "a question", outcome: "none" }];
+    case "escalation.resolved":
+      return [{ what: "ask", from: "person", to: "agent", label: "an answer", outcome: "none" }];
+    default:
+      return [];
+  }
+}

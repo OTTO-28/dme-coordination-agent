@@ -1,12 +1,13 @@
 "use client";
 /** One event's trip round the loop, with the real event, the real state change and the real work table. */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import type { StoredEvent } from "@/core/types";
 import { describeEvent } from "@/ui/describe";
 import { frames, turn, type Move } from "@/walkthrough/model";
 import type { RunName } from "@/walkthrough/names";
 import recorded from "@/walkthrough/runs.json";
 import { Choices, mainButton, plainButton, useBeat } from "./beat";
+import { Traveller } from "./glyphs";
 
 const RUNS = recorded as unknown as Record<RunName, StoredEvent[]>;
 
@@ -157,7 +158,11 @@ export function Loop() {
                 <span className="block min-h-[3.6em] text-xs text-ink-2">{g.sub}</span>
               </button>
               {i < 4 && <span aria-hidden className={`absolute -right-[21px] top-[-11px] text-[15px] ${i < stage ? "text-ink" : "text-ink-3/50"}`}>→</span>}
-              <div className={`mt-2 min-h-[15rem] border-t border-rule pt-3 ${i > stage ? "invisible" : ""}`}>{body[i]}</div>
+              {/* What this stage hands on, sliding along to the one that takes it. */}
+              {i === stage && i > 0 && <span key={`${id}${stage}`} aria-hidden className="wt-slide absolute -top-[4px] left-0 h-[12px] w-[12px] bg-link" style={{ "--from": "-150px" } as CSSProperties} />}
+              <div key={i <= stage ? id : "hidden"} className={`mt-2 min-h-[15rem] border-t border-rule pt-3 ${i > stage ? "invisible" : "wt-rise"}`} style={{ "--w": i === stage && i > 0 ? "0.3s" : "0s" } as CSSProperties}>
+                {body[i]}
+              </div>
             </li>
           ))}
         </ol>
@@ -165,6 +170,7 @@ export function Loop() {
         <svg viewBox="0 0 1160 26" className={`block w-full min-w-[980px] ${stage < 4 ? "opacity-20" : ""}`} aria-hidden>
           <path d="M1050,2 V16 H100 V6" fill="none" stroke="var(--color-link)" strokeWidth="2" />
           <path d="M95,8 L100,0 L105,8 z" fill="var(--color-link)" />
+          {stage === 4 && <Traveller cycle={3} from={0.4} to={2.4} hold={0.2} d="M1050,2 V16 H100 V6" what="dot" color="var(--color-link)" />}
         </svg>
       </div>
 

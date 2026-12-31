@@ -1,8 +1,8 @@
 "use client";
 /** What happens when the software, not a person, goes wrong. Sequence diagrams, one message at a time. */
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Choices, mainButton, plainButton, useBeat } from "./beat";
-import { Arrow, BAD, Canvas, INK, INK2, INK3, OK, RULE, Text, type Tone } from "./svg";
+import { Arrow, BAD, Canvas, INK, INK2, INK3, LINK, OK, RULE, Text, type Tone } from "./svg";
 
 type Msg = { from: number; to: number; text: string; tone?: Tone } | { at: number; note: string; tone: "ok" | "bad" | "grey" };
 interface Story {
@@ -130,7 +130,7 @@ export function Machine() {
             const c = m.tone === "ok" ? OK : m.tone === "bad" ? BAD : INK3;
             const w = m.note.length * 7 + 26;
             return (
-              <g key={i}>
+              <g key={i} className={last ? "wt-show" : undefined}>
                 <rect x={x(m.at) - w / 2} y={y(i) - 14} width={w} height={26} rx={2} fill="#fff" stroke={c} strokeWidth={1.5} />
                 <Text x={x(m.at)} y={y(i) + 4} lines={m.note} size={13} weight={600} fill={c} anchor="middle" />
               </g>
@@ -139,6 +139,7 @@ export function Machine() {
           const dir = m.to > m.from ? 1 : -1;
           return (
             <g key={i}>
+              {last && <circle key={`${id}${i}`} r={6} fill={m.tone === "bad" ? BAD : m.tone === "model" ? "var(--color-model)" : LINK} className="wt-fly" style={{ "--x0": `${x(m.from)}px`, "--y0": `${y(i)}px`, "--x1": `${x(m.to)}px`, "--y1": `${y(i)}px`, "--d": "0.7s" } as CSSProperties} />}
               <Arrow d={`M${x(m.from) + dir * 4},${y(i)} H${x(m.to) - dir * 4}`} tone={last && !m.tone ? "link" : (m.tone ?? "ink")} />
               <rect x={(x(m.from) + x(m.to)) / 2 - m.text.length * 3.3 - 4} y={y(i) - 21} width={m.text.length * 6.6 + 8} height={16} fill="#fff" />
               <Text x={(x(m.from) + x(m.to)) / 2} y={y(i) - 8} lines={m.text} size={12.5} fill={INK2} anchor="middle" />

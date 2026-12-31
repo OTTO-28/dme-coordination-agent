@@ -5,7 +5,7 @@
  * laid out here. The numbers match the lists on the Medicare step.
  */
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import type { NoteFindings, OrderFields } from "@/core/facts";
 import { NOTE_CRITERIA } from "@/core/facts";
 import { DEFECT_TEXT, checkNote, validateOrder } from "@/core/rules/order";
@@ -61,7 +61,8 @@ export function Faxes() {
         ))}
       </ol>
 
-      <div>{sample.direction === "in" ? <Picture id={step.id} sample={sample} /> : <Sent sample={sample} />}</div>
+      {/* What we send comes in from our side, what they send from theirs. */}
+      <div key={step.id} className="wt-slide" style={{ "--from": sample.direction === "out" ? "-60px" : "60px" } as CSSProperties}>{sample.direction === "in" ? <Picture id={step.id} sample={sample} /> : <Sent sample={sample} />}</div>
 
       <div aria-live="polite" className="text-[13px]">
         <p className="mb-3 text-[14px] leading-relaxed text-ink-2">{step.say}</p>

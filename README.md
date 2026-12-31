@@ -30,7 +30,7 @@ To use a real Postgres (Neon, or `docker run -e POSTGRES_PASSWORD=dme -p 5432:54
 
 ## Drive the demo
 
-The app has three tabs. **The case** is the running system. **Walkthrough** is twelve steps for presenting it, including the Medicare rules and sample faxes (arrow keys change step, space shows the next thing); it plays recorded runs through the real reducer and policy in the browser. **How it works** explains the loop, where the model sits, what happens in each failure mode, and the design decisions.
+The app has three tabs. **The case** is the running system. **Walkthrough** is twelve steps for presenting it, including the Medicare rules and sample faxes (arrow keys change step, space shows the next thing); it plays recorded runs through the real reducer and policy in the browser, as a moving picture (who is calling whom, what is being faxed) or as a timeline. **How it works** explains the loop, where the model sits, what happens in each failure mode, and the design decisions.
 
 The controls in the dashed box at the top right drive the simulated world, not the system:
 
@@ -62,7 +62,7 @@ The case clock waits while a real call is in progress; **Play** carries on when 
 ## Tests
 
 ```sh
-pnpm test        # 101 tests, about 40 s, no network
+pnpm test        # 110 tests, about 40 s, no network
 pnpm typecheck
 pnpm lint
 ```

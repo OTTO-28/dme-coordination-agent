@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { StoredEvent } from "@/core/types";
 import { headline } from "@/ui/summary";
-import { chart, frames, turn, wanted } from "@/walkthrough/model";
+import { chart, frames, motions, turn, wanted } from "@/walkthrough/model";
 import { RUN_NAMES, type RunName } from "@/walkthrough/names";
 import recorded from "@/walkthrough/runs.json";
 import { NOTE_CRITERIA, type OrderFields } from "@/core/facts";
@@ -82,6 +82,43 @@ describe("walkthrough pictures", () => {
     const next = { text: "Call someone", dueAt: wanted(first.s)[0].dueAt };
     expect(headline(first.s, next, null).label).toBe("Ready to run");
     expect(headline(second.s, next, null).label).toBe("Working");
+  });
+});
+
+describe("the moving picture", () => {
+  const moves = (name: RunName) => {
+    const fr = frames(RUNS[name]);
+    return fr.flatMap((_, i) => motions(fr, i).map((m) => ({ ...m, type: fr[i].e.event.type })));
+  };
+
+  it.each(RUN_NAMES)("%s: every event after the opening moves something, and only between known places", (name) => {
+    const fr = frames(RUNS[name]);
+    const places = new Set(["agent", "patient", "pcp", "person", ...fr[0].s.callOrder]);
+    fr.forEach((f, i) => {
+      const ms = motions(fr, i);
+      expect(ms.length > 0, f.e.event.type).toBe(i > 0);
+      for (const m of ms) expect(places.has(m.from) && places.has(m.to), JSON.stringify(m)).toBe(true);
+    });
+  });
+
+  it("the chair moves once, from the supplier that delivered it, and only when it was delivered", () => {
+    const chair = (name: RunName) => moves(name).filter((m) => m.what === "chair").map((m) => m.from);
+    expect(chair("baseline")).toEqual(["s04"]);
+    expect(chair("supplierGoesSilent")).toEqual(["s08"]); // the reserve, not the one that went quiet
+    expect(chair("patientGoesQuiet")).toEqual([]);
+    expect(chair("noSupplierCanServe")).toEqual([]);
+  });
+
+  it("says what code concluded, not what the model said", () => {
+    const read = (name: RunName, n: number) => moves(name).filter((m) => m.what === "read" && m.type === "document.extracted")[n];
+    expect(read("orderWrongCode", 0)).toMatchObject({ label: "does not pass", outcome: "bad" });
+    expect(read("baseline", 0)).toMatchObject({ label: "all six are there", outcome: "good" });
+    expect(moves("noSupplierCanServe").filter((m) => m.what === "read" && m.label === "ruled out").length).toBeGreaterThan(5);
+  });
+
+  it("never has more than two supplier calls going at once, as the page says", () => {
+    for (const name of RUN_NAMES)
+      for (const { s } of frames(RUNS[name])) expect(Object.values(s.suppliers).filter((x) => x.status === "in_call").length).toBeLessThanOrEqual(2);
   });
 });
 

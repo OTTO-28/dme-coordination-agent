@@ -5,11 +5,15 @@ import { distanceKm } from "@/core/rules/suppliers";
 import { checkWording } from "@/core/rules/wording";
 import { DIRECTORY, ELEANOR } from "@/sim/fixtures";
 import { Choices } from "./beat";
-import { Arrow, Box, Canvas, INK, INK2, INK3, MODEL, RULE, Text, type Kind } from "./svg";
+import { Traveller } from "./glyphs";
+import { Arrow, BAD, Box, Canvas, INK, INK2, INK3, LINK, MODEL, OK, RULE, Text, type Kind } from "./svg";
 
 // ── 1. The job ────────────────────────────────────────────────────────────
 
 const MILES = DIRECTORY.map((d) => ({ id: d.id, mi: distanceKm(ELEANOR.patient.zip, d.zip) / 1.609 })).sort((a, b) => a.mi - b.mi);
+
+const TO_DOCTOR = "M694,165 C780,165 790,60 874,60";
+const TO_SUPPLIERS = "M694,215 C780,215 790,262 874,262";
 
 export function Job() {
   const far = MILES[MILES.length - 1].mi;
@@ -31,13 +35,22 @@ export function Job() {
       <Text x={354} y={150} lines={["phone and text"]} size={13} weight={600} fill={INK} anchor="middle" />
       <Text x={354} y={212} lines={["four coverage answers,", "then “yes, it arrived”"]} anchor="middle" />
 
-      <Arrow d="M694,165 C780,165 790,60 874,60" both />
+      <Arrow d={TO_DOCTOR} both />
       <Text x={690} y={44} lines="phone and fax" size={13} weight={600} fill={INK} />
       <Text x={690} y={62} lines={["a signed order that", "Medicare accepts"]} />
 
-      <Arrow d="M694,215 C780,215 790,262 874,262" both />
+      <Arrow d={TO_SUPPLIERS} both />
       <Text x={690} y={298} lines="phone only" size={13} weight={600} fill={INK} />
       <Text x={690} y={316} lines={["four yeses and a", "delivery date"]} />
+
+      {/* The whole job as one repeating story: ask, hear back, send on, tell her, deliver. */}
+      <Traveller cycle={13} from={0.3} to={1.5} d={TO_DOCTOR} what="ring" color={LINK} />
+      <Traveller cycle={13} from={0.3} to={1.5} d={TO_SUPPLIERS} what="ring" color={LINK} />
+      <Traveller cycle={13} from={2} to={3.2} d={TO_SUPPLIERS} what="words" color={LINK} back />
+      <Traveller cycle={13} from={3} to={4.6} d={TO_DOCTOR} what="page" back label="signed order" />
+      <Traveller cycle={13} from={5.4} to={7} d={TO_SUPPLIERS} what="page" label="order" />
+      <Traveller cycle={13} from={7} to={8.2} d="M464,190 H244" what="text" label="Friday" />
+      <Traveller cycle={13} from={9} to={11.4} hold={1.2} d="M880,330 C 700,372 420,366 214,226" what="chair" color={OK} />
 
       <line x1={10} x2={1150} y1={372} y2={372} stroke={RULE} />
       <Text x={10} y={398} lines="Medicare pays only if all three line up" size={14.5} weight={600} fill={INK} />
@@ -110,6 +123,24 @@ export function Edges() {
         <Text x={304} y={row[2] + 14} lines={["Every figure, date", "and name kept?"]} size={12} />
         <Text x={304} y={row[2] + 64} lines={["If not, code's own", "text is sent."]} size={12} />
         <Text x={660} y={row[2] + 30} lines="the finished text" size={12} />
+
+        {/* One item per row, meeting its check at the black bar. The bottom row follows the box below. */}
+        <Traveller cycle={7} from={0.2} to={1.6} d={`M926,${row[0] + 42} H650`} what="page" />
+        <Traveller cycle={7} from={1.9} to={2.9} d={`M436,${row[0] + 42} H220`} what="ring" color={MODEL} />
+        <Traveller cycle={7} from={3.3} to={4.3} d={`M436,${row[0] + 42} H220`} what="words" color={MODEL} back />
+        <Traveller cycle={7} from={0.8} to={1.9} d={`M214,${row[1] + 42} H430`} what="page" />
+        <Traveller cycle={7} from={2.8} to={3.6} hold={0.5} d={`M644,${row[1] + 42} H772`} what="words" color={MODEL} />
+        <Traveller cycle={7} from={4.1} to={4.9} d={`M786,${row[1] + 42} H918`} what="words" color={INK} />
+        <Traveller cycle={7} from={1.2} to={2.6} d={`M926,${row[2] + 42} H650`} what="text" />
+        <Traveller cycle={7} from={3.3} to={4.1} hold={check.ok ? 0.4 : 1.1} d={`M436,${row[2] + 42} H306`} what="text" color={MODEL} />
+        {check.ok ? (
+          <Traveller cycle={7} from={4.5} to={5.1} hold={0.8} d={`M290,${row[2] + 42} H226`} what="text" color={MODEL} />
+        ) : (
+          <>
+            <Traveller key="no" cycle={7} from={4.1} to={4.11} hold={1.1} d={`M306,${row[2] + 42} h0.1`} what="miss" color={BAD} />
+            <Traveller key="own" cycle={7} from={5.2} to={5.8} hold={0.8} d={`M290,${row[2] + 42} H226`} what="text" />
+          </>
+        )}
       </Canvas>
 
       <div className="mt-4 border-t border-rule pt-3">
@@ -162,6 +193,8 @@ const STORE: Record<Mode, [string, string]> = {
   production: ["Postgres", "due work on a workflow engine"],
 };
 
+const portPath = (y: number) => `M774,143 C815,143 805,${y + 27} 844,${y + 27}`;
+
 export function System() {
   const [mode, setMode] = useState<Mode>("demo");
   const built = mode !== "production";
@@ -200,13 +233,28 @@ export function System() {
         </g>
         <Arrow d="M655,270 V312" both />
 
+        {mode !== "tests" && <Traveller cycle={12} from={0.2} to={1.2} d="M204,69 H264" what="dot" color={LINK} />}
+        {mode !== "tests" && <Traveller cycle={12} from={1.4} to={2.2} d="M474,143 H534" what="dot" color={LINK} />}
+        {PORTS.map((p, i) => {
+          const d = portPath(26 + i * 66);
+          const t = 2.4 + i * 1.5;
+          const color = p[mode][1] === "model" ? MODEL : INK;
+          return (
+            <g key={p.name}>
+              <Traveller cycle={12} from={t} to={t + 0.5} d={d} what="dot" color={color} />
+              <Traveller cycle={12} from={t + 0.6} to={t + 1.1} d={d} what="dot" color={color} back />
+              <Traveller cycle={12} from={t + 1.1} to={t + 1.45} d="M655,272 V310" what="dot" color={LINK} />
+            </g>
+          );
+        })}
+
         <Text x={850} y={14} lines="Six ports to the outside world" size={12} weight={600} fill={INK3} />
         {PORTS.map((p, i) => {
           const [who, kind] = p[mode];
           const y = 26 + i * 66;
           return (
             <g key={p.name}>
-              <path d={`M774,143 C815,143 805,${y + 27} 844,${y + 27}`} fill="none" stroke={kind === "model" ? MODEL : INK3} strokeWidth={1.4} />
+              <path d={portPath(y)} fill="none" stroke={kind === "model" ? MODEL : INK3} strokeWidth={1.4} />
               <rect x={846} y={y} width={304} height={54} rx={3} fill={kind === "model" ? "#fdf5ea" : "#fff"} stroke={kind === "model" ? MODEL : kind === "sim" ? INK3 : INK} strokeWidth={1.5} strokeDasharray={kind === "sim" ? "5 4" : undefined} />
               <Text x={860} y={y + 22} lines={p.name} size={13.5} weight={600} fill={INK} />
               <Text x={1138} y={y + 22} lines={p.does} size={11.5} fill={INK3} anchor="end" />
